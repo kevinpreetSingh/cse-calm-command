@@ -14,7 +14,284 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      attendance: {
+        Row: {
+          attendance_date: string
+          class_schedule_id: string
+          created_at: string
+          end_time: string
+          id: string
+          notes: string | null
+          start_time: string
+          status: Database["public"]["Enums"]["attendance_status"]
+          subject_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          attendance_date: string
+          class_schedule_id: string
+          created_at?: string
+          end_time: string
+          id?: string
+          notes?: string | null
+          start_time: string
+          status?: Database["public"]["Enums"]["attendance_status"]
+          subject_id: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          attendance_date?: string
+          class_schedule_id?: string
+          created_at?: string
+          end_time?: string
+          id?: string
+          notes?: string | null
+          start_time?: string
+          status?: Database["public"]["Enums"]["attendance_status"]
+          subject_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attendance_class_schedule_id_fkey"
+            columns: ["class_schedule_id"]
+            isOneToOne: false
+            referencedRelation: "class_schedule"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      class_schedule: {
+        Row: {
+          active: boolean
+          day_order: number
+          end_time: string
+          id: string
+          period: number
+          session_type: string
+          source_entry: string | null
+          start_time: string
+          subgroup: string
+          subject_id: string
+          weekday: string
+        }
+        Insert: {
+          active?: boolean
+          day_order: number
+          end_time: string
+          id?: string
+          period: number
+          session_type?: string
+          source_entry?: string | null
+          start_time: string
+          subgroup?: string
+          subject_id: string
+          weekday: string
+        }
+        Update: {
+          active?: boolean
+          day_order?: number
+          end_time?: string
+          id?: string
+          period?: number
+          session_type?: string
+          source_entry?: string | null
+          start_time?: string
+          subgroup?: string
+          subject_id?: string
+          weekday?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_schedule_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lab_tasks: {
+        Row: {
+          id: string
+          status: Database["public"]["Enums"]["progress_status"]
+          subject_id: string
+          task_number: number
+          title: string
+        }
+        Insert: {
+          id?: string
+          status?: Database["public"]["Enums"]["progress_status"]
+          subject_id: string
+          task_number: number
+          title: string
+        }
+        Update: {
+          id?: string
+          status?: Database["public"]["Enums"]["progress_status"]
+          subject_id?: string
+          task_number?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lab_tasks_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notes: {
+        Row: {
+          created_at: string
+          description: string | null
+          file_url: string | null
+          id: string
+          resource_type: Database["public"]["Enums"]["resource_type"]
+          subject_id: string | null
+          title: string
+          topic: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          file_url?: string | null
+          id?: string
+          resource_type?: Database["public"]["Enums"]["resource_type"]
+          subject_id?: string | null
+          title: string
+          topic?: string | null
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          file_url?: string | null
+          id?: string
+          resource_type?: Database["public"]["Enums"]["resource_type"]
+          subject_id?: string | null
+          title?: string
+          topic?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notes_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      settings: {
+        Row: {
+          created_at: string
+          id: string
+          subgroup: string
+          timezone: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          subgroup?: string
+          timezone?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          subgroup?: string
+          timezone?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      subjects: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          credits: number
+          id: string
+          name: string
+          target_attendance_percentage: number
+          type: Database["public"]["Enums"]["subject_type"]
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          credits?: number
+          id?: string
+          name: string
+          target_attendance_percentage?: number
+          type: Database["public"]["Enums"]["subject_type"]
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          credits?: number
+          id?: string
+          name?: string
+          target_attendance_percentage?: number
+          type?: Database["public"]["Enums"]["subject_type"]
+        }
+        Relationships: []
+      }
+      syllabus_topics: {
+        Row: {
+          id: string
+          notes: string | null
+          order_index: number
+          status: Database["public"]["Enums"]["progress_status"]
+          subject_id: string
+          topic: string
+          unit_module: string
+        }
+        Insert: {
+          id?: string
+          notes?: string | null
+          order_index: number
+          status?: Database["public"]["Enums"]["progress_status"]
+          subject_id: string
+          topic: string
+          unit_module: string
+        }
+        Update: {
+          id?: string
+          notes?: string | null
+          order_index?: number
+          status?: Database["public"]["Enums"]["progress_status"]
+          subject_id?: string
+          topic?: string
+          unit_module?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "syllabus_topics_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +300,15 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      attendance_status: "Unmarked" | "Present" | "Absent"
+      progress_status: "Not Started" | "In Progress" | "Completed" | "Revised"
+      resource_type:
+        | "PDF"
+        | "Class Notes"
+        | "Handwritten"
+        | "Assignment"
+        | "Reference"
+      subject_type: "Theory" | "Lab" | "Humanities"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +435,17 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      attendance_status: ["Unmarked", "Present", "Absent"],
+      progress_status: ["Not Started", "In Progress", "Completed", "Revised"],
+      resource_type: [
+        "PDF",
+        "Class Notes",
+        "Handwritten",
+        "Assignment",
+        "Reference",
+      ],
+      subject_type: ["Theory", "Lab", "Humanities"],
+    },
   },
 } as const
