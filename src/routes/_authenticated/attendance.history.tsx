@@ -1,0 +1,193 @@
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { EmptyState, LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  computeStats,
+  fetchMarkedAttendance,
+  fetchSubjects,
+  type AttendanceRow,
+} from "@/lib/academics";
+import { shortDate, timeRange } from "@/lib/ist";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/_authenticated/attendance/history")({
+  head: () => ({
+    meta: [
+      { title: "Attendance History — Semester 3" },
+      {
+        name: "description",
+        content: "Per-subject attendance percentages and a full record of marked classes.",
+      },
+      { property: "og:title", content: "Attendance History — Semester 3" },
+      {
+        property: "og:description",
+        content: "Per-subject attendance percentages and marked class records.",
+      },
+    ],
+  }),
+  component: HistoryPage,
+});
+
+type Filter = "All" | "Absences only";
+
+function HistoryPage() {
+  const [filter, setFilter] = useState<Filter>("All");
+  const [subjectId, setSubjectId] = useState("all");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+
+  const marked = useQuery({ queryKey: ["attendance", "marked"], queryFn: fetchMarkedAttendance });
+  const subjects = useQuery({ queryKey: ["subjects"], queryFn: fetchSubjects });
+
+  const stats = useMemo(() => (marked.data ? computeStats(marked.data) : undefined), [marked.data]);
+
+  const rows = useMemo(() => {
+    let list: AttendanceRow[] = marked.data ?? [];
+    if (filter === "Absences only") list = list.filter((r) => r.status === "Absent");
+    if (subjectId !== "all") list = list.filter((r) => r.subject_id === subjectId);
+    if (from) list = list.filter((r) => r.attendance_date >= from);
+    if (to) list = list.filter((r) => r.attendance_date <= to);
+    return list;
+  }, [marked.data, filter, subjectId, from, to]);
+
+  const tracked = subjects.data?.filter((s) => s.type !== "Lab") ?? [];
+
+  return (
+    <>
+      <PageHeader title="Attendance" subtitle="Percentages and history" back="/attendance/today" />
+      <PageBody>
+        <section className="rounded-xl border border-border bg-card p-4">
+          <p className="text-xs text-muted-foreground">Overall</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums">
+            {stats?.overall.percentage === null || stats === undefined
+              ? "No attendance recorded"
+              : `${stats.overall.percentage}%`}
+          </p>
+          {stats && stats.overall.recorded > 0 ? (
+            <p className="mt-1 text-xs text-muted-foreground">
+              {stats.overall.present} present · {stats.overall.absent} absent ·{" "}
+              {stats.overall.recorded} recorded
+            </p>
+          ) : null}
+        </section>
+
+        <h2 className="mt-6 mb-3 text-sm font-semibold text-muted-foreground">By subject</h2>
+        <div className="space-y-2.5">
+          {tracked.map((s) => {
+            const st = stats?.bySubject.find((x) => x.subjectId === s.id);
+            return (
+              <div key={s.id} className="rounded-xl border border-border bg-card p-4">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="min-w-0 text-sm font-medium">{s.name}</p>
+                  <p className="shrink-0 text-base font-semibold tabular-nums">
+                    {st && st.percentage !== null ? `${st.percentage}%` : "—"}
+                  </p>
+                </div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {st && st.recorded > 0
+                    ? `${st.present} present · ${st.absent} absent · ${st.recorded} recorded`
+                    : "No attendance recorded"}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Target {s.target_attendance_percentage}%
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        <h2 className="mt-8 mb-3 text-sm font-semibold text-muted-foreground">Records</h2>
+        <div className="mb-3 flex gap-2">
+          {(["All", "Absences only"] as Filter[]).map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setFilter(f)}
+              className={cn(
+                "min-h-[44px] rounded-full border px-4 text-sm font-medium transition-colors",
+                filter === f
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-background text-muted-foreground",
+              )}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+        <div className="mb-4 space-y-3">
+          <div className="space-y-1.5">
+            <Label htmlFor="subject">Subject</Label>
+            <select
+              id="subject"
+              value={subjectId}
+              onChange={(e) => setSubjectId(e.target.value)}
+              className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm"
+            >
+              <option value="all">All subjects</option>
+              {tracked.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="from">From</Label>
+              <Input
+                id="from"
+                type="date"
+                value={from}
+                onChange={(e) => setFrom(e.target.value)}
+                className="h-11"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="to">To</Label>
+              <Input
+                id="to"
+                type="date"
+                value={to}
+                onChange={(e) => setTo(e.target.value)}
+                className="h-11"
+              />
+            </div>
+          </div>
+        </div>
+
+        {marked.isPending ? <LoadingBlock /> : null}
+        {marked.data && rows.length === 0 ? (
+          <EmptyState>No attendance recorded for this selection.</EmptyState>
+        ) : null}
+        <ul className="space-y-2">
+          {rows.map((r) => (
+            <li
+              key={r.id}
+              className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium">{r.subjects?.name ?? "Class"}</p>
+                <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
+                  {shortDate(r.attendance_date)} · {timeRange(r.start_time, r.end_time)}
+                </p>
+              </div>
+              <span
+                className={cn(
+                  "shrink-0 rounded-full px-2.5 py-1 text-xs font-medium",
+                  r.status === "Present"
+                    ? "bg-present-soft text-present"
+                    : "bg-absent-soft text-absent",
+                )}
+              >
+                {r.status}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </PageBody>
+    </>
+  );
+}
