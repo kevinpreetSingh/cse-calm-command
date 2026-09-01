@@ -19,6 +19,21 @@
  */
 
 @theme inline {
+  --font-sans:
+    "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-present: var(--present);
+  --color-present-foreground: var(--present-foreground);
+  --color-present-soft: var(--present-soft);
+  --color-absent: var(--absent);
+  --color-absent-foreground: var(--absent-foreground);
+  --color-absent-soft: var(--absent-soft);
+  --color-progress: var(--progress);
+  --color-progress-soft: var(--progress-soft);
+  --color-done: var(--done);
+  --color-done-soft: var(--done-soft);
+  --color-revised: var(--revised);
+  --color-revised-soft: var(--revised-soft);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
