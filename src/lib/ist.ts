@@ -33,7 +33,7 @@ export function friendlyDate(iso: string): string {
 
 /** "18 Aug 2026" */
 export function shortDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
+  const [y, m, d] = parts(iso);
   const dt = new Date(Date.UTC(y, m - 1, d));
   return new Intl.DateTimeFormat("en-GB", {
     timeZone: "UTC",
