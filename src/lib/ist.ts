@@ -12,15 +12,20 @@ export function istToday(): string {
   }).format(new Date());
 }
 
+function parts(iso: string): [number, number, number] {
+  const [y = 1970, m = 1, d = 1] = iso.split("-").map(Number);
+  return [y, m, d];
+}
+
 /** Weekday name for an ISO date string, computed without UTC drift. */
 export function weekdayOf(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  const [y, m, d] = parts(iso);
+  return WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] ?? "Sunday";
 }
 
 /** "Monday · 18 August" */
 export function friendlyDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
+  const [y, m, d] = parts(iso);
   const dt = new Date(Date.UTC(y, m - 1, d));
   const month = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", month: "long" }).format(dt);
   return `${weekdayOf(iso)} · ${d} ${month}`;
@@ -28,7 +33,7 @@ export function friendlyDate(iso: string): string {
 
 /** "18 Aug 2026" */
 export function shortDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
+  const [y, m, d] = parts(iso);
   const dt = new Date(Date.UTC(y, m - 1, d));
   return new Intl.DateTimeFormat("en-GB", {
     timeZone: "UTC",
