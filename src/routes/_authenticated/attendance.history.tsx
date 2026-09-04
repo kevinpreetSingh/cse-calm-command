@@ -102,7 +102,7 @@ function HistoryPage() {
 
         <h2 className="mt-8 mb-3 text-sm font-semibold text-muted-foreground">Records</h2>
         <div className="mb-3 flex gap-2">
-          {(["All", "Absences only"] as Filter[]).map((f) => (
+          {(["All", "Absences only", "No Class"] as Filter[]).map((f) => (
             <button
               key={f}
               type="button"
