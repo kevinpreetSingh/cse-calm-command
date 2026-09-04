@@ -92,8 +92,8 @@ function HistoryPage() {
                   </p>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {st && st.recorded > 0
-                    ? `${st.present} present · ${st.absent} absent · ${st.recorded} recorded`
+                  {st && (st.recorded > 0 || st.noClass > 0)
+                    ? `${st.present} present · ${st.absent} absent · ${st.noClass} no class`
                     : "No attendance recorded"}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
