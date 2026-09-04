@@ -27,6 +27,9 @@
   --color-absent: var(--absent);
   --color-absent-foreground: var(--absent-foreground);
   --color-absent-soft: var(--absent-soft);
+  --color-noclass: var(--noclass);
+  --color-noclass-foreground: var(--noclass-foreground);
+  --color-noclass-soft: var(--noclass-soft);
   --color-progress: var(--progress);
   --color-progress-soft: var(--progress-soft);
   --color-done: var(--done);
