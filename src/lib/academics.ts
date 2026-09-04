@@ -2,7 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { istToday, weekdayOf } from "@/lib/ist";
 
 export type SubjectType = "Theory" | "Lab" | "Humanities";
-export type AttendanceStatus = "Unmarked" | "Present" | "Absent";
+export type AttendanceStatus = "Unmarked" | "Present" | "Absent" | "No Class";
 export type ProgressStatus = "Not Started" | "In Progress" | "Completed" | "Revised";
 export type ResourceType = "PDF" | "Class Notes" | "Handwritten" | "Assignment" | "Reference";
 
