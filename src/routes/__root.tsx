@@ -77,14 +77,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Semester 3 Academic Command Center" },
+      {
+        name: "description",
+        content:
+          "Attendance, timetable, syllabus and lab tracking for BTech CSE Semester 3, subgroup 3C23.",
+      },
+      { property: "og:title", content: "Semester 3 Academic Command Center" },
+      {
+        property: "og:description",
+        content: "Track attendance, timetable, syllabus and labs for Semester 3 CSE.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
