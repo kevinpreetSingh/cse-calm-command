@@ -31,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/attendance/history")({
   component: HistoryPage,
 });
 
-type Filter = "All" | "Absences only";
+type Filter = "All" | "Absences only" | "No Class";
 
 function HistoryPage() {
   const [filter, setFilter] = useState<Filter>("All");
@@ -47,6 +47,7 @@ function HistoryPage() {
   const rows = useMemo(() => {
     let list: AttendanceRow[] = marked.data ?? [];
     if (filter === "Absences only") list = list.filter((r) => r.status === "Absent");
+    if (filter === "No Class") list = list.filter((r) => r.status === "No Class");
     if (subjectId !== "all") list = list.filter((r) => r.subject_id === subjectId);
     if (from) list = list.filter((r) => r.attendance_date >= from);
     if (to) list = list.filter((r) => r.attendance_date <= to);
