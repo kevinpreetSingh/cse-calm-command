@@ -67,12 +67,16 @@ function HistoryPage() {
               ? "No attendance recorded"
               : `${stats.overall.percentage}%`}
           </p>
-          {stats && stats.overall.recorded > 0 ? (
+          {stats && (stats.overall.recorded > 0 || stats.overall.noClass > 0) ? (
             <p className="mt-1 text-xs text-muted-foreground">
               {stats.overall.present} present · {stats.overall.absent} absent ·{" "}
-              {stats.overall.recorded} recorded
+              {stats.overall.noClass} no class
             </p>
           ) : null}
+          <p className="mt-2 text-xs text-muted-foreground">
+            Percentage counts present and absent classes only — cancelled and unmarked classes are
+            excluded.
+          </p>
         </section>
 
         <h2 className="mt-6 mb-3 text-sm font-semibold text-muted-foreground">By subject</h2>
