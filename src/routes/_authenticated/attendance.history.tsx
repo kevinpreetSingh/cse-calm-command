@@ -180,7 +180,9 @@ function HistoryPage() {
                   "shrink-0 rounded-full px-2.5 py-1 text-xs font-medium",
                   r.status === "Present"
                     ? "bg-present-soft text-present"
-                    : "bg-absent-soft text-absent",
+                    : r.status === "Absent"
+                      ? "bg-absent-soft text-absent"
+                      : "bg-noclass-soft text-noclass",
                 )}
               >
                 {r.status}
