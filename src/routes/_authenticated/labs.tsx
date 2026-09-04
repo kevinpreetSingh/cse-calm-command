@@ -32,16 +32,25 @@ function LabsPage() {
 
   const labSubjects = (subjects.data ?? []).filter((s) => s.type === "Lab");
   const active = subjectId ?? labSubjects[0]?.id ?? null;
+  const activeSubject = labSubjects.find((s) => s.id === active);
   const rows = (tasks.data ?? []).filter((t) => t.subject_id === active);
+  const code = activeSubject?.code ?? "";
 
   return (
     <>
       <PageHeader title="Labs" back="/academics" />
       <PageBody>
-        <InfoBanner>
-          Lab task lists follow the official lab manuals. Where a manual was unavailable, the list is
-          left empty until tasks are confirmed.
-        </InfoBanner>
+        {code === "BTCS303-18" ? (
+          <InfoBanner>
+            Only DSA lab tasks 14–20 are sourced. Tasks 1–13 were not available in the manual and are
+            not listed yet.
+          </InfoBanner>
+        ) : null}
+        {code === "BTES302-18" ? (
+          <InfoBanner>
+            No Digital Electronics lab manual was available, so no tasks are listed yet.
+          </InfoBanner>
+        ) : null}
 
         <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
           {labSubjects.map((s) => (
