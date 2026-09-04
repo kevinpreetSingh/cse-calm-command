@@ -300,7 +300,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      attendance_status: "Unmarked" | "Present" | "Absent"
+      attendance_status: "Unmarked" | "Present" | "Absent" | "No Class"
       progress_status: "Not Started" | "In Progress" | "Completed" | "Revised"
       resource_type:
         | "PDF"
@@ -436,7 +436,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      attendance_status: ["Unmarked", "Present", "Absent"],
+      attendance_status: ["Unmarked", "Present", "Absent", "No Class"],
       progress_status: ["Not Started", "In Progress", "Completed", "Revised"],
       resource_type: [
         "PDF",
