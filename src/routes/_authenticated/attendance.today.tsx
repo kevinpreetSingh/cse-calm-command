@@ -87,17 +87,15 @@ function TodayPage() {
               <h2 className="mt-1 text-lg leading-snug font-semibold">
                 {row.subjects?.name ?? "Class"}
               </h2>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <MarkButton
-                  tone="present"
-                  selected={row.status === "Present"}
-                  onClick={() => mutation.mutate({ id: row.id, status: "Present" })}
-                />
-                <MarkButton
-                  tone="absent"
-                  selected={row.status === "Absent"}
-                  onClick={() => mutation.mutate({ id: row.id, status: "Absent" })}
-                />
+              <div className="mt-4 grid grid-cols-3 gap-2">
+                {(["Present", "Absent", "No Class"] as const).map((tone) => (
+                  <MarkButton
+                    key={tone}
+                    tone={tone}
+                    selected={row.status === tone}
+                    onClick={() => mutation.mutate({ id: row.id, status: tone })}
+                  />
+                ))}
               </div>
             </article>
           ))}
@@ -107,33 +105,43 @@ function TodayPage() {
   );
 }
 
+const TONES = {
+  Present: {
+    Icon: Check,
+    selected: "border-present bg-present text-present-foreground",
+  },
+  Absent: {
+    Icon: X,
+    selected: "border-absent bg-absent text-absent-foreground",
+  },
+  "No Class": {
+    Icon: CalendarOff,
+    selected: "border-noclass bg-noclass text-noclass-foreground",
+  },
+} as const;
+
 function MarkButton({
   tone,
   selected,
   onClick,
 }: {
-  tone: "present" | "absent";
+  tone: "Present" | "Absent" | "No Class";
   selected: boolean;
   onClick: () => void;
 }) {
-  const label = tone === "present" ? "Present" : "Absent";
-  const Icon = tone === "present" ? Check : X;
+  const { Icon, selected: selectedClass } = TONES[tone];
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={selected}
       className={cn(
-        "flex min-h-[52px] items-center justify-center gap-2 rounded-xl border text-base font-semibold transition-colors",
-        selected
-          ? tone === "present"
-            ? "border-present bg-present text-present-foreground"
-            : "border-absent bg-absent text-absent-foreground"
-          : "border-border bg-background text-muted-foreground hover:bg-muted",
+        "flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-semibold transition-colors",
+        selected ? selectedClass : "border-border bg-background text-muted-foreground hover:bg-muted",
       )}
     >
-      {selected ? <Icon className="size-5" aria-hidden /> : null}
-      {label}
+      <Icon className="size-4" aria-hidden />
+      <span className="leading-none">{tone}</span>
     </button>
   );
 }
