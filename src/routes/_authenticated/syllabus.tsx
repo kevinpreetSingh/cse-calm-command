@@ -31,6 +31,7 @@ function SyllabusPage() {
   });
 
   const active = subjectId ?? subjects.data?.[0]?.id ?? null;
+  const activeSubject = subjects.data?.find((s) => s.id === active);
   const rows = (topics.data ?? []).filter((t) => t.subject_id === active);
   const modules = [...new Set(rows.map((r) => r.unit_module))];
 
@@ -38,10 +39,12 @@ function SyllabusPage() {
     <>
       <PageHeader title="Syllabus" back="/academics" />
       <PageBody>
-        <InfoBanner>
-          Syllabus content is sourced from official course outlines. Some subjects (such as OOP) are
-          only partially sourced — verify against your handbook.
-        </InfoBanner>
+        {activeSubject?.code === "BTCS302-18" ? (
+          <InfoBanner>
+            Object Oriented Programming syllabus is only partially sourced — verify remaining units
+            against your handbook.
+          </InfoBanner>
+        ) : null}
 
         <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
           {(subjects.data ?? []).map((s) => (

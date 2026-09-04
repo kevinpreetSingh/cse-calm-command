@@ -27,6 +27,9 @@
   --color-absent: var(--absent);
   --color-absent-foreground: var(--absent-foreground);
   --color-absent-soft: var(--absent-soft);
+  --color-noclass: var(--noclass);
+  --color-noclass-foreground: var(--noclass-foreground);
+  --color-noclass-soft: var(--noclass-soft);
   --color-progress: var(--progress);
   --color-progress-soft: var(--progress-soft);
   --color-done: var(--done);
@@ -125,6 +128,9 @@
   --absent-soft: oklch(0.955 0.035 25);
   --progress: oklch(0.62 0.15 70);
   --progress-soft: oklch(0.96 0.05 80);
+  --noclass: oklch(0.47 0.09 265);
+  --noclass-foreground: oklch(0.99 0.005 265);
+  --noclass-soft: oklch(0.95 0.025 265);
   --done: oklch(0.55 0.14 152);
   --done-soft: oklch(0.955 0.04 152);
   --revised: oklch(0.52 0.16 285);

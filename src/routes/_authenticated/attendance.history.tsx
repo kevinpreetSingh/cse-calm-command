@@ -31,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/attendance/history")({
   component: HistoryPage,
 });
 
-type Filter = "All" | "Absences only";
+type Filter = "All" | "Absences only" | "No Class";
 
 function HistoryPage() {
   const [filter, setFilter] = useState<Filter>("All");
@@ -47,6 +47,7 @@ function HistoryPage() {
   const rows = useMemo(() => {
     let list: AttendanceRow[] = marked.data ?? [];
     if (filter === "Absences only") list = list.filter((r) => r.status === "Absent");
+    if (filter === "No Class") list = list.filter((r) => r.status === "No Class");
     if (subjectId !== "all") list = list.filter((r) => r.subject_id === subjectId);
     if (from) list = list.filter((r) => r.attendance_date >= from);
     if (to) list = list.filter((r) => r.attendance_date <= to);
@@ -66,12 +67,16 @@ function HistoryPage() {
               ? "No attendance recorded"
               : `${stats.overall.percentage}%`}
           </p>
-          {stats && stats.overall.recorded > 0 ? (
+          {stats && (stats.overall.recorded > 0 || stats.overall.noClass > 0) ? (
             <p className="mt-1 text-xs text-muted-foreground">
               {stats.overall.present} present · {stats.overall.absent} absent ·{" "}
-              {stats.overall.recorded} recorded
+              {stats.overall.noClass} no class
             </p>
           ) : null}
+          <p className="mt-2 text-xs text-muted-foreground">
+            Percentage counts present and absent classes only — cancelled and unmarked classes are
+            excluded.
+          </p>
         </section>
 
         <h2 className="mt-6 mb-3 text-sm font-semibold text-muted-foreground">By subject</h2>
@@ -87,8 +92,8 @@ function HistoryPage() {
                   </p>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {st && st.recorded > 0
-                    ? `${st.present} present · ${st.absent} absent · ${st.recorded} recorded`
+                  {st && (st.recorded > 0 || st.noClass > 0)
+                    ? `${st.present} present · ${st.absent} absent · ${st.noClass} no class`
                     : "No attendance recorded"}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
@@ -101,7 +106,7 @@ function HistoryPage() {
 
         <h2 className="mt-8 mb-3 text-sm font-semibold text-muted-foreground">Records</h2>
         <div className="mb-3 flex gap-2">
-          {(["All", "Absences only"] as Filter[]).map((f) => (
+          {(["All", "Absences only", "No Class"] as Filter[]).map((f) => (
             <button
               key={f}
               type="button"
@@ -179,7 +184,9 @@ function HistoryPage() {
                   "shrink-0 rounded-full px-2.5 py-1 text-xs font-medium",
                   r.status === "Present"
                     ? "bg-present-soft text-present"
-                    : "bg-absent-soft text-absent",
+                    : r.status === "Absent"
+                      ? "bg-absent-soft text-absent"
+                      : "bg-noclass-soft text-noclass",
                 )}
               >
                 {r.status}

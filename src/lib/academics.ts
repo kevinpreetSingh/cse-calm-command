@@ -2,7 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { istToday, weekdayOf } from "@/lib/ist";
 
 export type SubjectType = "Theory" | "Lab" | "Humanities";
-export type AttendanceStatus = "Unmarked" | "Present" | "Absent";
+export type AttendanceStatus = "Unmarked" | "Present" | "Absent" | "No Class";
 export type ProgressStatus = "Not Started" | "In Progress" | "Completed" | "Revised";
 export type ResourceType = "PDF" | "Class Notes" | "Handwritten" | "Assignment" | "Reference";
 
@@ -138,13 +138,20 @@ export type SubjectStats = {
   name: string;
   present: number;
   absent: number;
+  noClass: number;
   recorded: number;
   percentage: number | null;
 };
 
 export function computeStats(rows: AttendanceRow[]): {
   bySubject: SubjectStats[];
-  overall: { present: number; absent: number; recorded: number; percentage: number | null };
+  overall: {
+    present: number;
+    absent: number;
+    noClass: number;
+    recorded: number;
+    percentage: number | null;
+  };
 } {
   const map = new Map<string, SubjectStats>();
   for (const r of rows) {
@@ -156,6 +163,7 @@ export function computeStats(rows: AttendanceRow[]): {
         name: r.subjects?.name ?? "Subject",
         present: 0,
         absent: 0,
+        noClass: 0,
         recorded: 0,
         percentage: null,
       };
@@ -163,14 +171,18 @@ export function computeStats(rows: AttendanceRow[]): {
     }
     if (r.status === "Present") entry.present += 1;
     if (r.status === "Absent") entry.absent += 1;
+    if (r.status === "No Class") entry.noClass += 1;
   }
   let present = 0;
   let absent = 0;
+  let noClass = 0;
   for (const e of map.values()) {
+    // "No Class" and "Unmarked" are deliberately excluded from the denominator.
     e.recorded = e.present + e.absent;
     e.percentage = e.recorded > 0 ? Math.round((e.present / e.recorded) * 1000) / 10 : null;
     present += e.present;
     absent += e.absent;
+    noClass += e.noClass;
   }
   const recorded = present + absent;
   return {
@@ -178,6 +190,7 @@ export function computeStats(rows: AttendanceRow[]): {
     overall: {
       present,
       absent,
+      noClass,
       recorded,
       percentage: recorded > 0 ? Math.round((present / recorded) * 1000) / 10 : null,
     },
