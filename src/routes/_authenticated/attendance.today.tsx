@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CalendarOff, Check, History, X } from "lucide-react";
+import { CalendarDays, CalendarOff, Check, History, X } from "lucide-react";
 import { toast } from "sonner";
 import { EmptyState, LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
 import {
@@ -60,13 +60,22 @@ function TodayPage() {
         title={friendlyDate(today)}
         subtitle="Tap to mark each class"
         action={
-          <Link
-            to="/attendance/history"
-            aria-label="Attendance history"
-            className="flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            <History className="size-5" />
-          </Link>
+          <div className="flex items-center">
+            <Link
+              to="/attendance/calendar"
+              aria-label="Edit past attendance"
+              className="flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <CalendarDays className="size-5" />
+            </Link>
+            <Link
+              to="/attendance/history"
+              aria-label="Attendance history"
+              className="flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <History className="size-5" />
+            </Link>
+          </div>
         }
       />
       <PageBody>
