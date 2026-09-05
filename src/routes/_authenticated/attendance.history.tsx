@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { EmptyState, LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
+import { SessionPill } from "@/components/app/session-pill";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -54,7 +55,7 @@ function HistoryPage() {
     return list;
   }, [marked.data, filter, subjectId, from, to]);
 
-  const tracked = subjects.data?.filter((s) => s.type !== "Lab") ?? [];
+  const tracked = subjects.data ?? [];
 
   return (
     <>
@@ -175,8 +176,11 @@ function HistoryPage() {
             >
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{r.subjects?.name ?? "Class"}</p>
-                <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
-                  {shortDate(r.attendance_date)} · {timeRange(r.start_time, r.end_time)}
+                <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs tabular-nums text-muted-foreground">
+                  <span>
+                    {shortDate(r.attendance_date)} · {timeRange(r.start_time, r.end_time)}
+                  </span>
+                  <SessionPill sessionType={r.class_schedule?.session_type} />
                 </p>
               </div>
               <span

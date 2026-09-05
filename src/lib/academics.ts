@@ -9,8 +9,8 @@ export type ResourceType = "PDF" | "Class Notes" | "Handwritten" | "Assignment" 
 export type Subject = {
   id: string;
   name: string;
-  code: string;
-  credits: number;
+  code: string | null;
+  credits: number | null;
   type: SubjectType;
   target_attendance_percentage: number;
   active: boolean;
@@ -24,7 +24,8 @@ export type ScheduleRow = {
   start_time: string;
   end_time: string;
   subject_id: string;
-  subjects: { name: string; code: string } | null;
+  session_type: string;
+  subjects: { name: string; code: string | null } | null;
 };
 
 export type AttendanceRow = {
@@ -35,7 +36,8 @@ export type AttendanceRow = {
   start_time: string;
   end_time: string;
   status: AttendanceStatus;
-  subjects: { name: string; code: string } | null;
+  subjects: { name: string; code: string | null } | null;
+  class_schedule: { session_type: string } | null;
 };
 
 function unwrap<T>(res: { data: T | null; error: { message: string } | null }): T {
@@ -59,7 +61,7 @@ export async function fetchSchedule(): Promise<ScheduleRow[]> {
     await supabase
       .from("class_schedule")
       .select(
-        "id,weekday,day_order,period,start_time,end_time,subject_id,subjects(name,code)",
+        "id,weekday,day_order,period,start_time,end_time,subject_id,session_type,subjects(name,code)",
       )
       .eq("active", true)
       .order("day_order", { ascending: true })
@@ -117,7 +119,7 @@ export async function fetchAttendanceForDate(date: string): Promise<{
     await supabase
       .from("attendance")
       .select(
-        "id,class_schedule_id,subject_id,attendance_date,start_time,end_time,status,subjects(name,code)",
+        "id,class_schedule_id,subject_id,attendance_date,start_time,end_time,status,subjects(name,code),class_schedule(session_type)",
       )
       .eq("attendance_date", date)
       .order("start_time", { ascending: true }),
@@ -136,7 +138,7 @@ export async function fetchMarkedAttendance(): Promise<AttendanceRow[]> {
     await supabase
       .from("attendance")
       .select(
-        "id,class_schedule_id,subject_id,attendance_date,start_time,end_time,status,subjects(name,code)",
+        "id,class_schedule_id,subject_id,attendance_date,start_time,end_time,status,subjects(name,code),class_schedule(session_type)",
       )
       .neq("status", "Unmarked")
       .order("attendance_date", { ascending: false })

@@ -46,6 +46,12 @@ function LabsPage() {
             not listed yet.
           </InfoBanner>
         ) : null}
+        {activeSubject?.name === "IT Workshop" ? (
+          <InfoBanner>
+            No IT Workshop task list has been supplied yet, so no tasks are listed. Attendance is
+            still tracked normally.
+          </InfoBanner>
+        ) : null}
         {code === "BTES302-18" ? (
           <InfoBanner>
             No Digital Electronics lab manual was available, so no tasks are listed yet.
@@ -64,7 +70,7 @@ function LabsPage() {
                   : "border-border bg-card text-muted-foreground"
               }`}
             >
-              {s.code}
+              {s.code ?? s.name}
             </button>
           ))}
         </div>

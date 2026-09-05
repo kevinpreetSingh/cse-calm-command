@@ -28,7 +28,11 @@ function SubjectsPage() {
             <li key={s.id} className="rounded-xl border border-border bg-card p-4">
               <p className="text-sm font-medium">{s.name}</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                {s.code} · {s.credits} {s.credits === 1 ? "credit" : "credits"} · {s.type}
+                {s.code ?? "Code pending"} ·{" "}
+                {s.credits === null
+                  ? "Credits pending"
+                  : `${s.credits} ${s.credits === 1 ? "credit" : "credits"}`}{" "}
+                · {s.type}
               </p>
             </li>
           ))}
