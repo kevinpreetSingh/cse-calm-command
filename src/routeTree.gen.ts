@@ -19,6 +19,7 @@ import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedSubjectsRouteImport } from './routes/_authenticated/subjects'
 import { Route as AuthenticatedSyllabusRouteImport } from './routes/_authenticated/syllabus'
 import { Route as AuthenticatedTimetableRouteImport } from './routes/_authenticated/timetable'
+import { Route as AuthenticatedAttendanceCalendarRouteImport } from './routes/_authenticated/attendance.calendar'
 import { Route as AuthenticatedAttendanceHistoryRouteImport } from './routes/_authenticated/attendance.history'
 import { Route as AuthenticatedAttendanceTodayRouteImport } from './routes/_authenticated/attendance.today'
 
@@ -71,6 +72,12 @@ const AuthenticatedTimetableRoute = AuthenticatedTimetableRouteImport.update({
   path: '/timetable',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAttendanceCalendarRoute =
+  AuthenticatedAttendanceCalendarRouteImport.update({
+    id: '/attendance/calendar',
+    path: '/attendance/calendar',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAttendanceHistoryRoute =
   AuthenticatedAttendanceHistoryRouteImport.update({
     id: '/attendance/history',
@@ -94,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/subjects': typeof AuthenticatedSubjectsRoute
   '/syllabus': typeof AuthenticatedSyllabusRoute
   '/timetable': typeof AuthenticatedTimetableRoute
+  '/attendance/calendar': typeof AuthenticatedAttendanceCalendarRoute
   '/attendance/history': typeof AuthenticatedAttendanceHistoryRoute
   '/attendance/today': typeof AuthenticatedAttendanceTodayRoute
 }
@@ -107,6 +115,7 @@ export interface FileRoutesByTo {
   '/syllabus': typeof AuthenticatedSyllabusRoute
   '/timetable': typeof AuthenticatedTimetableRoute
   '/': typeof AuthenticatedIndexRoute
+  '/attendance/calendar': typeof AuthenticatedAttendanceCalendarRoute
   '/attendance/history': typeof AuthenticatedAttendanceHistoryRoute
   '/attendance/today': typeof AuthenticatedAttendanceTodayRoute
 }
@@ -122,6 +131,7 @@ export interface FileRoutesById {
   '/_authenticated/syllabus': typeof AuthenticatedSyllabusRoute
   '/_authenticated/timetable': typeof AuthenticatedTimetableRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/attendance/calendar': typeof AuthenticatedAttendanceCalendarRoute
   '/_authenticated/attendance/history': typeof AuthenticatedAttendanceHistoryRoute
   '/_authenticated/attendance/today': typeof AuthenticatedAttendanceTodayRoute
 }
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/subjects'
     | '/syllabus'
     | '/timetable'
+    | '/attendance/calendar'
     | '/attendance/history'
     | '/attendance/today'
   fileRoutesByTo: FileRoutesByTo
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/syllabus'
     | '/timetable'
     | '/'
+    | '/attendance/calendar'
     | '/attendance/history'
     | '/attendance/today'
   id:
@@ -164,6 +176,7 @@ export interface FileRouteTypes {
     | '/_authenticated/syllabus'
     | '/_authenticated/timetable'
     | '/_authenticated/'
+    | '/_authenticated/attendance/calendar'
     | '/_authenticated/attendance/history'
     | '/_authenticated/attendance/today'
   fileRoutesById: FileRoutesById
@@ -245,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTimetableRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/attendance/calendar': {
+      id: '/_authenticated/attendance/calendar'
+      path: '/attendance/calendar'
+      fullPath: '/attendance/calendar'
+      preLoaderRoute: typeof AuthenticatedAttendanceCalendarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/attendance/history': {
       id: '/_authenticated/attendance/history'
       path: '/attendance/history'
@@ -271,6 +291,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSyllabusRoute: typeof AuthenticatedSyllabusRoute
   AuthenticatedTimetableRoute: typeof AuthenticatedTimetableRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedAttendanceCalendarRoute: typeof AuthenticatedAttendanceCalendarRoute
   AuthenticatedAttendanceHistoryRoute: typeof AuthenticatedAttendanceHistoryRoute
   AuthenticatedAttendanceTodayRoute: typeof AuthenticatedAttendanceTodayRoute
 }
@@ -284,6 +305,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSyllabusRoute: AuthenticatedSyllabusRoute,
   AuthenticatedTimetableRoute: AuthenticatedTimetableRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedAttendanceCalendarRoute: AuthenticatedAttendanceCalendarRoute,
   AuthenticatedAttendanceHistoryRoute: AuthenticatedAttendanceHistoryRoute,
   AuthenticatedAttendanceTodayRoute: AuthenticatedAttendanceTodayRoute,
 }
