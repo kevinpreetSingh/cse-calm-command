@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { EmptyState, LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
+import { SessionPill } from "@/components/app/session-pill";
 import { fetchSchedule } from "@/lib/academics";
 import { timeRange, WEEK_ORDER } from "@/lib/ist";
 
@@ -41,8 +42,11 @@ function TimetablePage() {
                             <span className="w-28 shrink-0 text-sm tabular-nums text-muted-foreground">
                               {timeRange(r.start_time, r.end_time)}
                             </span>
-                            <span className="min-w-0 text-sm font-medium">
-                              {r.subjects?.name ?? "Class"}
+                            <span className="flex min-w-0 flex-wrap items-center gap-2">
+                              <span className="text-sm font-medium">
+                                {r.subjects?.name ?? "Class"}
+                              </span>
+                              <SessionPill sessionType={r.session_type} />
                             </span>
                           </li>
                         ))}

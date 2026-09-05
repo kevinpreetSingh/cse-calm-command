@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarDays, CalendarOff, Check, History, X } from "lucide-react";
 import { toast } from "sonner";
 import { EmptyState, LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
+import { SessionPill } from "@/components/app/session-pill";
 import {
   fetchTodayAttendance,
   setAttendanceStatus,
@@ -90,9 +91,12 @@ function TodayPage() {
         <div className="space-y-3">
           {query.data?.rows.map((row) => (
             <article key={row.id} className="rounded-2xl border border-border bg-card p-4">
-              <p className="text-sm font-medium tabular-nums text-muted-foreground">
-                {timeRange(row.start_time, row.end_time)}
-              </p>
+              <div className="flex items-center gap-2">
+                <p className="text-sm font-medium tabular-nums text-muted-foreground">
+                  {timeRange(row.start_time, row.end_time)}
+                </p>
+                <SessionPill sessionType={row.class_schedule?.session_type} />
+              </div>
               <h2 className="mt-1 text-lg leading-snug font-semibold">
                 {row.subjects?.name ?? "Class"}
               </h2>
