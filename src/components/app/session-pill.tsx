@@ -9,7 +9,7 @@ export function SessionPill({
   sessionType,
   className,
 }: {
-  sessionType?: string | null;
+  sessionType?: string | null | undefined;
   className?: string;
 }) {
   if (!sessionType) return null;
