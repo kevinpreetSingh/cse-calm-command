@@ -75,7 +75,18 @@ export async function fetchTodayAttendance(): Promise<{
   date: string;
   rows: AttendanceRow[];
 }> {
-  const date = istToday();
+  return fetchAttendanceForDate(istToday());
+}
+
+/**
+ * Idempotent for ANY date (today or past): ensures one attendance row per
+ * (date, class_schedule_id), then returns that date's rows joined with
+ * subject names. Relies on UNIQUE(attendance_date, class_schedule_id).
+ */
+export async function fetchAttendanceForDate(date: string): Promise<{
+  date: string;
+  rows: AttendanceRow[];
+}> {
   const weekday = weekdayOf(date);
 
   const slots = unwrap(
