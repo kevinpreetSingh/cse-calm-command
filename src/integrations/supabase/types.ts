@@ -224,9 +224,9 @@ export type Database = {
       subjects: {
         Row: {
           active: boolean
-          code: string
+          code: string | null
           created_at: string
-          credits: number
+          credits: number | null
           id: string
           name: string
           target_attendance_percentage: number
@@ -234,9 +234,9 @@ export type Database = {
         }
         Insert: {
           active?: boolean
-          code: string
+          code?: string | null
           created_at?: string
-          credits?: number
+          credits?: number | null
           id?: string
           name: string
           target_attendance_percentage?: number
@@ -244,9 +244,9 @@ export type Database = {
         }
         Update: {
           active?: boolean
-          code?: string
+          code?: string | null
           created_at?: string
-          credits?: number
+          credits?: number | null
           id?: string
           name?: string
           target_attendance_percentage?: number
