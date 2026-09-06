@@ -71,6 +71,118 @@ export type Database = {
           },
         ]
       }
+      class_note_attachments: {
+        Row: {
+          attendance_id: string
+          class_notes_id: string
+          created_at: string
+          file_name: string
+          file_size: number | null
+          file_url: string
+          id: string
+          mime_type: string | null
+          user_id: string
+        }
+        Insert: {
+          attendance_id: string
+          class_notes_id: string
+          created_at?: string
+          file_name: string
+          file_size?: number | null
+          file_url: string
+          id?: string
+          mime_type?: string | null
+          user_id?: string
+        }
+        Update: {
+          attendance_id?: string
+          class_notes_id?: string
+          created_at?: string
+          file_name?: string
+          file_size?: number | null
+          file_url?: string
+          id?: string
+          mime_type?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_note_attachments_attendance_id_fkey"
+            columns: ["attendance_id"]
+            isOneToOne: false
+            referencedRelation: "attendance"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_note_attachments_class_notes_id_fkey"
+            columns: ["class_notes_id"]
+            isOneToOne: false
+            referencedRelation: "class_notes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      class_notes: {
+        Row: {
+          attendance_id: string
+          class_schedule_id: string
+          content: string
+          created_at: string
+          date: string
+          id: string
+          subject_id: string
+          updated_at: string
+          user_id: string
+          work_type: Database["public"]["Enums"]["class_work_type"]
+        }
+        Insert: {
+          attendance_id: string
+          class_schedule_id: string
+          content?: string
+          created_at?: string
+          date: string
+          id?: string
+          subject_id: string
+          updated_at?: string
+          user_id?: string
+          work_type: Database["public"]["Enums"]["class_work_type"]
+        }
+        Update: {
+          attendance_id?: string
+          class_schedule_id?: string
+          content?: string
+          created_at?: string
+          date?: string
+          id?: string
+          subject_id?: string
+          updated_at?: string
+          user_id?: string
+          work_type?: Database["public"]["Enums"]["class_work_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "class_notes_attendance_id_fkey"
+            columns: ["attendance_id"]
+            isOneToOne: true
+            referencedRelation: "attendance"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_notes_class_schedule_id_fkey"
+            columns: ["class_schedule_id"]
+            isOneToOne: false
+            referencedRelation: "class_schedule"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "class_notes_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       class_schedule: {
         Row: {
           active: boolean
@@ -301,6 +413,7 @@ export type Database = {
     }
     Enums: {
       attendance_status: "Unmarked" | "Present" | "Absent" | "No Class"
+      class_work_type: "CW" | "LW"
       progress_status: "Not Started" | "In Progress" | "Completed" | "Revised"
       resource_type:
         | "PDF"
@@ -437,6 +550,7 @@ export const Constants = {
   public: {
     Enums: {
       attendance_status: ["Unmarked", "Present", "Absent", "No Class"],
+      class_work_type: ["CW", "LW"],
       progress_status: ["Not Started", "In Progress", "Completed", "Revised"],
       resource_type: [
         "PDF",
