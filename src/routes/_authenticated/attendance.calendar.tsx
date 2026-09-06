@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CalendarOff, Check, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { ClassNoteEditor } from "@/components/app/class-note-editor";
 import { EmptyState, LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
 import { SessionPill } from "@/components/app/session-pill";
 import { Calendar } from "@/components/ui/calendar";
@@ -12,6 +13,7 @@ import {
   type AttendanceRow,
   type AttendanceStatus,
 } from "@/lib/academics";
+import { workTypeFor } from "@/lib/class-notes";
 import { friendlyDate, istToday, timeRange } from "@/lib/ist";
 import { cn } from "@/lib/utils";
 
@@ -47,6 +49,8 @@ function CalendarPage() {
   const today = istToday();
   const [selected, setSelected] = useState<string>(today);
   const key = ["attendance", "date", selected];
+
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const query = useQuery({
     queryKey: key,
@@ -120,10 +124,24 @@ function CalendarPage() {
                     key={tone}
                     tone={tone}
                     selected={row.status === tone}
-                    onClick={() => mutation.mutate({ id: row.id, status: tone })}
+                    onClick={() => {
+                      mutation.mutate({ id: row.id, status: tone });
+                      setExpandedId(tone === "No Class" ? null : row.id);
+                    }}
                   />
                 ))}
               </div>
+              {workTypeFor(row.status) ? (
+                <ClassNoteEditor
+                  attendanceId={row.id}
+                  classScheduleId={row.class_schedule_id}
+                  subjectId={row.subject_id}
+                  date={row.attendance_date}
+                  workType={workTypeFor(row.status)!}
+                  open={expandedId === row.id}
+                  onOpenChange={(o) => setExpandedId(o ? row.id : null)}
+                />
+              ) : null}
             </article>
           ))}
         </div>
