@@ -1,7 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarDays, CalendarOff, Check, History, X } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
+import { ClassNoteEditor } from "@/components/app/class-note-editor";
 import { EmptyState, LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
 import { SessionPill } from "@/components/app/session-pill";
 import {
@@ -10,6 +12,7 @@ import {
   type AttendanceRow,
   type AttendanceStatus,
 } from "@/lib/academics";
+import { workTypeFor } from "@/lib/class-notes";
 import { friendlyDate, istToday, timeRange } from "@/lib/ist";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +35,8 @@ function TodayPage() {
   const queryClient = useQueryClient();
   const today = istToday();
   const key = ["attendance", "today", today];
+
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const query = useQuery({ queryKey: key, queryFn: fetchTodayAttendance });
 
@@ -106,10 +111,24 @@ function TodayPage() {
                     key={tone}
                     tone={tone}
                     selected={row.status === tone}
-                    onClick={() => mutation.mutate({ id: row.id, status: tone })}
+                    onClick={() => {
+                      mutation.mutate({ id: row.id, status: tone });
+                      setExpandedId(tone === "No Class" ? null : row.id);
+                    }}
                   />
                 ))}
               </div>
+              {workTypeFor(row.status) ? (
+                <ClassNoteEditor
+                  attendanceId={row.id}
+                  classScheduleId={row.class_schedule_id}
+                  subjectId={row.subject_id}
+                  date={row.attendance_date}
+                  workType={workTypeFor(row.status)!}
+                  open={expandedId === row.id}
+                  onOpenChange={(o) => setExpandedId(o ? row.id : null)}
+                />
+              ) : null}
             </article>
           ))}
         </div>
