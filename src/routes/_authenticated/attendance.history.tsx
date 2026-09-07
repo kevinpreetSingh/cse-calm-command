@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { FileText, Image as ImageIcon } from "lucide-react";
 import { useMemo, useState } from "react";
+import { ClassNoteEditor } from "@/components/app/class-note-editor";
 import { EmptyState, LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
 import { SessionPill } from "@/components/app/session-pill";
 import { Input } from "@/components/ui/input";
@@ -11,6 +13,7 @@ import {
   fetchSubjects,
   type AttendanceRow,
 } from "@/lib/academics";
+import { fetchClassNoteFlags, workTypeFor } from "@/lib/class-notes";
 import { shortDate, timeRange } from "@/lib/ist";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +45,8 @@ function HistoryPage() {
 
   const marked = useQuery({ queryKey: ["attendance", "marked"], queryFn: fetchMarkedAttendance });
   const subjects = useQuery({ queryKey: ["subjects"], queryFn: fetchSubjects });
+  const noteFlags = useQuery({ queryKey: ["class-note-flags"], queryFn: fetchClassNoteFlags });
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const stats = useMemo(() => (marked.data ? computeStats(marked.data) : undefined), [marked.data]);
 
@@ -169,34 +174,78 @@ function HistoryPage() {
           <EmptyState>No attendance recorded for this selection.</EmptyState>
         ) : null}
         <ul className="space-y-2">
-          {rows.map((r) => (
-            <li
-              key={r.id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3"
-            >
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium">{r.subjects?.name ?? "Class"}</p>
-                <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs tabular-nums text-muted-foreground">
-                  <span>
-                    {shortDate(r.attendance_date)} · {timeRange(r.start_time, r.end_time)}
+          {rows.map((r) => {
+            const flag = noteFlags.data?.[r.id];
+            const workType = workTypeFor(r.status);
+            return (
+              <li key={r.id} className="rounded-xl border border-border bg-card px-4 py-3">
+                <div
+                  className={cn(
+                    "flex items-center justify-between gap-3",
+                    workType ? "cursor-pointer" : undefined,
+                  )}
+                  role={workType ? "button" : undefined}
+                  tabIndex={workType ? 0 : undefined}
+                  onClick={() => {
+                    if (workType) setExpandedId(expandedId === r.id ? null : r.id);
+                  }}
+                  onKeyDown={(e) => {
+                    if (workType && (e.key === "Enter" || e.key === " ")) {
+                      e.preventDefault();
+                      setExpandedId(expandedId === r.id ? null : r.id);
+                    }
+                  }}
+                >
+                  <div className="min-w-0">
+                    <p className="flex items-center gap-1.5 truncate text-sm font-medium">
+                      <span className="truncate">{r.subjects?.name ?? "Class"}</span>
+                      {flag?.hasNote ? (
+                        <FileText
+                          className="size-3.5 shrink-0 text-muted-foreground"
+                          aria-label="Has a work log"
+                        />
+                      ) : null}
+                      {flag?.hasPhotos ? (
+                        <ImageIcon
+                          className="size-3.5 shrink-0 text-muted-foreground"
+                          aria-label="Has photos"
+                        />
+                      ) : null}
+                    </p>
+                    <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs tabular-nums text-muted-foreground">
+                      <span>
+                        {shortDate(r.attendance_date)} · {timeRange(r.start_time, r.end_time)}
+                      </span>
+                      <SessionPill sessionType={r.class_schedule?.session_type} />
+                    </p>
+                  </div>
+                  <span
+                    className={cn(
+                      "shrink-0 rounded-full px-2.5 py-1 text-xs font-medium",
+                      r.status === "Present"
+                        ? "bg-present-soft text-present"
+                        : r.status === "Absent"
+                          ? "bg-absent-soft text-absent"
+                          : "bg-noclass-soft text-noclass",
+                    )}
+                  >
+                    {r.status}
                   </span>
-                  <SessionPill sessionType={r.class_schedule?.session_type} />
-                </p>
-              </div>
-              <span
-                className={cn(
-                  "shrink-0 rounded-full px-2.5 py-1 text-xs font-medium",
-                  r.status === "Present"
-                    ? "bg-present-soft text-present"
-                    : r.status === "Absent"
-                      ? "bg-absent-soft text-absent"
-                      : "bg-noclass-soft text-noclass",
-                )}
-              >
-                {r.status}
-              </span>
-            </li>
-          ))}
+                </div>
+                {workType && expandedId === r.id ? (
+                  <ClassNoteEditor
+                    attendanceId={r.id}
+                    classScheduleId={r.class_schedule_id}
+                    subjectId={r.subject_id}
+                    date={r.attendance_date}
+                    workType={workType}
+                    open
+                    onOpenChange={(o) => setExpandedId(o ? r.id : null)}
+                  />
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
       </PageBody>
     </>
