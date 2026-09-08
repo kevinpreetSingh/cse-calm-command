@@ -7,10 +7,16 @@ import type { ProgressStatus } from "@/lib/academics";
 import { fetchLabTasks, fetchSubjects, setLabTaskStatus } from "@/lib/academics";
 
 export const Route = createFileRoute("/_authenticated/labs")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    subject: typeof search["subject"] === "string" ? (search["subject"] as string) : "",
+  }),
   head: () => ({
     meta: [
       { title: "Labs — Semester 3" },
-      { name: "description", content: "Track lab task progress for OOP, DSA and DE labs." },
+      {
+        name: "description",
+        content: "Track lab task progress for OOP, DSA, DE and IT Workshop labs.",
+      },
       { property: "og:title", content: "Labs — Semester 3" },
       { property: "og:description", content: "Track lab task progress across lab subjects." },
     ],
@@ -20,6 +26,7 @@ export const Route = createFileRoute("/_authenticated/labs")({
 
 function LabsPage() {
   const qc = useQueryClient();
+  const { subject: subjectParam } = Route.useSearch();
   const subjects = useQuery({ queryKey: ["subjects"], queryFn: fetchSubjects });
   const tasks = useQuery({ queryKey: ["lab-tasks"], queryFn: fetchLabTasks });
   const [subjectId, setSubjectId] = useState<string | null>(null);
@@ -31,10 +38,12 @@ function LabsPage() {
   });
 
   const labSubjects = (subjects.data ?? []).filter((s) => s.type === "Lab");
-  const active = subjectId ?? labSubjects[0]?.id ?? null;
+  const active = subjectId ?? (subjectParam || null) ?? labSubjects[0]?.id ?? null;
   const activeSubject = labSubjects.find((s) => s.id === active);
   const rows = (tasks.data ?? []).filter((t) => t.subject_id === active);
   const code = activeSubject?.code ?? "";
+  const completed = rows.filter((t) => t.status === "Completed").length;
+
 
   return (
     <>
@@ -74,6 +83,13 @@ function LabsPage() {
             </button>
           ))}
         </div>
+
+        {rows.length > 0 ? (
+          <p className="mb-4 -mt-2 text-xs text-muted-foreground">
+            {completed} of {rows.length} tasks completed
+          </p>
+        ) : null}
+
 
         {tasks.isLoading ? (
           <LoadingBlock />
