@@ -7,6 +7,9 @@ import type { ProgressStatus } from "@/lib/academics";
 import { fetchSubjects, fetchSyllabus, setTopicStatus } from "@/lib/academics";
 
 export const Route = createFileRoute("/_authenticated/syllabus")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    subject: typeof search.subject === "string" ? search.subject : "",
+  }),
   head: () => ({
     meta: [
       { title: "Syllabus — Semester 3" },
@@ -20,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/syllabus")({
 
 function SyllabusPage() {
   const qc = useQueryClient();
+  const { subject: subjectParam } = Route.useSearch();
   const subjects = useQuery({ queryKey: ["subjects"], queryFn: fetchSubjects });
   const topics = useQuery({ queryKey: ["syllabus"], queryFn: fetchSyllabus });
   const [subjectId, setSubjectId] = useState<string | null>(null);
@@ -30,10 +34,12 @@ function SyllabusPage() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["syllabus"] }),
   });
 
-  const active = subjectId ?? subjects.data?.[0]?.id ?? null;
+  const active = subjectId ?? (subjectParam || null) ?? subjects.data?.[0]?.id ?? null;
   const activeSubject = subjects.data?.find((s) => s.id === active);
   const rows = (topics.data ?? []).filter((t) => t.subject_id === active);
   const modules = [...new Set(rows.map((r) => r.unit_module))];
+  const completed = rows.filter((r) => r.status === "Completed").length;
+
 
   return (
     <>
@@ -62,6 +68,13 @@ function SyllabusPage() {
             </button>
           ))}
         </div>
+
+        {rows.length > 0 ? (
+          <p className="mb-4 -mt-2 text-xs text-muted-foreground">
+            {completed} of {rows.length} topics completed
+          </p>
+        ) : null}
+
 
         {topics.isLoading ? (
           <LoadingBlock />
