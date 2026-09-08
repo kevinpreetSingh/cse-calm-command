@@ -404,6 +404,97 @@ export type Database = {
           },
         ]
       }
+      task_attachments: {
+        Row: {
+          created_at: string
+          file_name: string
+          file_size: number | null
+          file_url: string
+          id: string
+          mime_type: string | null
+          task_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          file_name: string
+          file_size?: number | null
+          file_url: string
+          id?: string
+          mime_type?: string | null
+          task_id: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          file_size?: number | null
+          file_url?: string
+          id?: string
+          mime_type?: string | null
+          task_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_attachments_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tasks: {
+        Row: {
+          created_at: string
+          due_date: string
+          due_time: string | null
+          id: string
+          notes: string | null
+          status: Database["public"]["Enums"]["task_status"]
+          subject_id: string | null
+          title: string
+          type: Database["public"]["Enums"]["task_type"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          due_date: string
+          due_time?: string | null
+          id?: string
+          notes?: string | null
+          status?: Database["public"]["Enums"]["task_status"]
+          subject_id?: string | null
+          title: string
+          type?: Database["public"]["Enums"]["task_type"]
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          due_date?: string
+          due_time?: string | null
+          id?: string
+          notes?: string | null
+          status?: Database["public"]["Enums"]["task_status"]
+          subject_id?: string | null
+          title?: string
+          type?: Database["public"]["Enums"]["task_type"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tasks_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -422,6 +513,8 @@ export type Database = {
         | "Assignment"
         | "Reference"
       subject_type: "Theory" | "Lab" | "Humanities"
+      task_status: "Pending" | "Done"
+      task_type: "Assignment" | "Exam"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -560,6 +653,8 @@ export const Constants = {
         "Reference",
       ],
       subject_type: ["Theory", "Lab", "Humanities"],
+      task_status: ["Pending", "Done"],
+      task_type: ["Assignment", "Exam"],
     },
   },
 } as const
