@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, FlaskConical, Layers, Settings, StickyNote } from "lucide-react";
+import { BookOpen, FlaskConical, Layers, Search, Settings, StickyNote } from "lucide-react";
 import { PageBody, PageHeader } from "@/components/app/page";
 
 export const Route = createFileRoute("/_authenticated/academics")({
@@ -18,14 +18,26 @@ const links = [
   { to: "/syllabus", label: "Syllabus", hint: "Topic progress by module", Icon: BookOpen },
   { to: "/labs", label: "Labs", hint: "Lab task progress", Icon: FlaskConical },
   { to: "/notes", label: "Notes", hint: "Resource library", Icon: StickyNote },
-  { to: "/subjects", label: "Subjects", hint: "Codes and credits", Icon: Layers },
+  { to: "/subjects", label: "Subjects", hint: "Codes, credits and attendance", Icon: Layers },
   { to: "/settings", label: "Settings", hint: "Targets and preferences", Icon: Settings },
 ] as const;
 
 function AcademicsPage() {
   return (
     <>
-      <PageHeader title="Academics" />
+      <PageHeader
+        title="Academics"
+        action={
+          <Link
+            to="/search"
+            aria-label="Search academics"
+            className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <Search className="size-5" />
+          </Link>
+        }
+      />
+
       <PageBody>
         <ul className="space-y-3">
           {links.map(({ to, label, hint, Icon }) => (
