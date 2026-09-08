@@ -8,7 +8,7 @@ import { fetchLabTasks, fetchSubjects, setLabTaskStatus } from "@/lib/academics"
 
 export const Route = createFileRoute("/_authenticated/labs")({
   validateSearch: (search: Record<string, unknown>) => ({
-    subject: typeof search.subject === "string" ? search.subject : "",
+    subject: typeof search["subject"] === "string" ? (search["subject"] as string) : "",
   }),
   head: () => ({
     meta: [

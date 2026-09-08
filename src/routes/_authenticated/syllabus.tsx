@@ -8,7 +8,7 @@ import { fetchSubjects, fetchSyllabus, setTopicStatus } from "@/lib/academics";
 
 export const Route = createFileRoute("/_authenticated/syllabus")({
   validateSearch: (search: Record<string, unknown>) => ({
-    subject: typeof search.subject === "string" ? search.subject : "",
+    subject: typeof search["subject"] === "string" ? (search["subject"] as string) : "",
   }),
   head: () => ({
     meta: [
