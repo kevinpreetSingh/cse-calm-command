@@ -1,0 +1,6 @@
+{
+  "name": "Semester 3 Academic Command Center",
+  "description": "Attendance, timetable, syllabus and lab tracking for BTech CSE Semester 3, subgroup 3C23.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

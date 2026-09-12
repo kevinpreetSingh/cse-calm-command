@@ -1,6 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, CalendarCheck, CalendarDays, FlaskConical, Layers, StickyNote } from "lucide-react";
+import {
+  BookOpen,
+  CalendarCheck,
+  CalendarDays,
+  FlaskConical,
+  Layers,
+  StickyNote,
+} from "lucide-react";
 import { PageBody, PageHeader } from "@/components/app/page";
 import { computeStats, fetchMarkedAttendance, fetchSchedule } from "@/lib/academics";
 import { friendlyDate, istToday, weekdayOf } from "@/lib/ist";
@@ -14,7 +21,10 @@ export const Route = createFileRoute("/_authenticated/")({
         content: "Today's classes and overall attendance for BTech CSE Semester 3.",
       },
       { property: "og:title", content: "Home — Semester 3 Command Center" },
-      { property: "og:description", content: "Today's classes and overall attendance at a glance." },
+      {
+        property: "og:description",
+        content: "Today's classes and overall attendance at a glance.",
+      },
     ],
   }),
   component: HomePage,

@@ -32,9 +32,7 @@ function SettingsPage() {
     <>
       <PageHeader title="Settings" back="/academics" />
       <PageBody>
-        <h2 className="mb-3 text-sm font-semibold text-muted-foreground">
-          Attendance targets (%)
-        </h2>
+        <h2 className="mb-3 text-sm font-semibold text-muted-foreground">Attendance targets (%)</h2>
         {subjects.isLoading ? (
           <LoadingBlock />
         ) : (

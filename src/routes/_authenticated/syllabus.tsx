@@ -40,7 +40,6 @@ function SyllabusPage() {
   const modules = [...new Set(rows.map((r) => r.unit_module))];
   const completed = rows.filter((r) => r.status === "Completed").length;
 
-
   return (
     <>
       <PageHeader title="Syllabus" back="/academics" />
@@ -74,7 +73,6 @@ function SyllabusPage() {
             {completed} of {rows.length} topics completed
           </p>
         ) : null}
-
 
         {topics.isLoading ? (
           <LoadingBlock />

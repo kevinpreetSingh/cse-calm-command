@@ -169,7 +169,9 @@ function MarkButton({
       aria-pressed={selected}
       className={cn(
         "flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl border px-1 text-sm font-semibold transition-colors",
-        selected ? selectedClass : "border-border bg-background text-muted-foreground hover:bg-muted",
+        selected
+          ? selectedClass
+          : "border-border bg-background text-muted-foreground hover:bg-muted",
       )}
     >
       <Icon className="size-4" aria-hidden />

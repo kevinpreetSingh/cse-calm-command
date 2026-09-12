@@ -9,7 +9,10 @@ export const Route = createFileRoute("/_authenticated/timetable")({
   head: () => ({
     meta: [
       { title: "Weekly Timetable — Semester 3" },
-      { name: "description", content: "Monday to Friday class timetable for BTech CSE Semester 3." },
+      {
+        name: "description",
+        content: "Monday to Friday class timetable for BTech CSE Semester 3.",
+      },
       { property: "og:title", content: "Weekly Timetable — Semester 3" },
       { property: "og:description", content: "Monday to Friday class timetable." },
     ],

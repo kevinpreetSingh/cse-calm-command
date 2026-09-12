@@ -44,15 +44,14 @@ function LabsPage() {
   const code = activeSubject?.code ?? "";
   const completed = rows.filter((t) => t.status === "Completed").length;
 
-
   return (
     <>
       <PageHeader title="Labs" back="/academics" />
       <PageBody>
         {code === "BTCS303-18" ? (
           <InfoBanner>
-            Only DSA lab tasks 14–20 are sourced. Tasks 1–13 were not available in the manual and are
-            not listed yet.
+            Only DSA lab tasks 14–20 are sourced. Tasks 1–13 were not available in the manual and
+            are not listed yet.
           </InfoBanner>
         ) : null}
         {activeSubject?.name === "IT Workshop" ? (
@@ -89,7 +88,6 @@ function LabsPage() {
             {completed} of {rows.length} tasks completed
           </p>
         ) : null}
-
 
         {tasks.isLoading ? (
           <LoadingBlock />

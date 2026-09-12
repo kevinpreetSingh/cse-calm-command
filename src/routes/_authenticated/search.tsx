@@ -95,7 +95,7 @@ function SearchPage() {
       }
     }
     return out.slice(0, 60);
-  }, [q, subjects.data, syllabus.data, labs.data, notes.data]);
+  }, [q, subjects.data, syllabus.data, labs.data, notes.data, navigate]);
 
   return (
     <>

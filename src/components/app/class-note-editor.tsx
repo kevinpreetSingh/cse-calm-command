@@ -185,7 +185,11 @@ export function ClassNoteEditor(props: Props) {
         <DialogContent className="max-w-[92vw] p-2 sm:max-w-lg">
           <DialogTitle className="sr-only">Photo preview</DialogTitle>
           {preview ? (
-            <img src={preview} alt="Class work photo" className="max-h-[75vh] w-full object-contain" />
+            <img
+              src={preview}
+              alt="Class work photo"
+              className="max-h-[75vh] w-full object-contain"
+            />
           ) : null}
         </DialogContent>
       </Dialog>
@@ -215,7 +219,9 @@ function SavedThumb({
       </li>
     );
   }
-  return <Thumb src={url.data} alt={attachment.file_name} onPreview={onPreview} onRemove={onRemove} />;
+  return (
+    <Thumb src={url.data} alt={attachment.file_name} onPreview={onPreview} onRemove={onRemove} />
+  );
 }
 
 function Thumb({

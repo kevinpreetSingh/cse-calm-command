@@ -109,8 +109,16 @@ function NotesPage() {
               ))}
             </select>
           </div>
-          <Input placeholder="Topic (optional)" value={topic} onChange={(e) => setTopic(e.target.value)} />
-          <Input placeholder="Link (optional)" value={fileUrl} onChange={(e) => setFileUrl(e.target.value)} />
+          <Input
+            placeholder="Topic (optional)"
+            value={topic}
+            onChange={(e) => setTopic(e.target.value)}
+          />
+          <Input
+            placeholder="Link (optional)"
+            value={fileUrl}
+            onChange={(e) => setFileUrl(e.target.value)}
+          />
           <Textarea
             placeholder="Description (optional)"
             value={description}

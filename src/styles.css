@@ -19,8 +19,7 @@
  */
 
 @theme inline {
-  --font-sans:
-    "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --color-present: var(--present);
   --color-present-foreground: var(--present-foreground);
   --color-present-soft: var(--present-soft);
