@@ -23,6 +23,7 @@ import { Route as AuthenticatedTimetableRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAttendanceCalendarRouteImport } from './routes/_authenticated/attendance.calendar'
 import { Route as AuthenticatedAttendanceHistoryRouteImport } from './routes/_authenticated/attendance.history'
 import { Route as AuthenticatedAttendanceTodayRouteImport } from './routes/_authenticated/attendance.today'
+import { Route as ApiPublicRemindersRouteImport } from './routes/api/public/reminders'
 
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
@@ -96,6 +97,11 @@ const AuthenticatedAttendanceTodayRoute =
     path: '/attendance/today',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicRemindersRoute = ApiPublicRemindersRouteImport.update({
+  id: '/api/public/reminders',
+  path: '/api/public/reminders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/attendance/calendar': typeof AuthenticatedAttendanceCalendarRoute
   '/attendance/history': typeof AuthenticatedAttendanceHistoryRoute
   '/attendance/today': typeof AuthenticatedAttendanceTodayRoute
+  '/api/public/reminders': typeof ApiPublicRemindersRoute
 }
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/attendance/calendar': typeof AuthenticatedAttendanceCalendarRoute
   '/attendance/history': typeof AuthenticatedAttendanceHistoryRoute
   '/attendance/today': typeof AuthenticatedAttendanceTodayRoute
+  '/api/public/reminders': typeof ApiPublicRemindersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/_authenticated/attendance/calendar': typeof AuthenticatedAttendanceCalendarRoute
   '/_authenticated/attendance/history': typeof AuthenticatedAttendanceHistoryRoute
   '/_authenticated/attendance/today': typeof AuthenticatedAttendanceTodayRoute
+  '/api/public/reminders': typeof ApiPublicRemindersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '/attendance/calendar'
     | '/attendance/history'
     | '/attendance/today'
+    | '/api/public/reminders'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/auth'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
     | '/attendance/calendar'
     | '/attendance/history'
     | '/attendance/today'
+    | '/api/public/reminders'
   id:
     | '__root__'
     | '/_authenticated'
@@ -191,11 +202,13 @@ export interface FileRouteTypes {
     | '/_authenticated/attendance/calendar'
     | '/_authenticated/attendance/history'
     | '/_authenticated/attendance/today'
+    | '/api/public/reminders'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiPublicRemindersRoute: typeof ApiPublicRemindersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAttendanceTodayRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/reminders': {
+      id: '/api/public/reminders'
+      path: '/api/public/reminders'
+      fullPath: '/api/public/reminders'
+      preLoaderRoute: typeof ApiPublicRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -337,6 +357,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiPublicRemindersRoute: ApiPublicRemindersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
