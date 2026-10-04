@@ -8,6 +8,13 @@
       "when": 1791106043406,
       "tag": "0000_push_reminders",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791106103535,
+      "tag": "0001_reminders_cron_token",
+      "breakpoints": true
     }
   ]
 }

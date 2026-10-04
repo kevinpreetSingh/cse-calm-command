@@ -236,6 +236,21 @@ export type Database = {
           },
         ]
       }
+      cron_tokens: {
+        Row: {
+          name: string
+          token: string
+        }
+        Insert: {
+          name: string
+          token: string
+        }
+        Update: {
+          name?: string
+          token?: string
+        }
+        Relationships: []
+      }
       lab_tasks: {
         Row: {
           id: string
