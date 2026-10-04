@@ -22,6 +22,7 @@ export type Database = {
           end_time: string
           id: string
           notes: string | null
+          reminder_sent_1h: boolean
           start_time: string
           status: Database["public"]["Enums"]["attendance_status"]
           subject_id: string
@@ -35,6 +36,7 @@ export type Database = {
           end_time: string
           id?: string
           notes?: string | null
+          reminder_sent_1h?: boolean
           start_time: string
           status?: Database["public"]["Enums"]["attendance_status"]
           subject_id: string
@@ -48,6 +50,7 @@ export type Database = {
           end_time?: string
           id?: string
           notes?: string | null
+          reminder_sent_1h?: boolean
           start_time?: string
           status?: Database["public"]["Enums"]["attendance_status"]
           subject_id?: string
@@ -309,6 +312,33 @@ export type Database = {
           },
         ]
       }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          p256dh: string
+          user_id: string
+        }
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          p256dh: string
+          user_id?: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          p256dh?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       settings: {
         Row: {
           created_at: string
@@ -452,6 +482,7 @@ export type Database = {
           due_time: string | null
           id: string
           notes: string | null
+          reminder_sent_24h: boolean
           status: Database["public"]["Enums"]["task_status"]
           subject_id: string | null
           title: string
@@ -465,6 +496,7 @@ export type Database = {
           due_time?: string | null
           id?: string
           notes?: string | null
+          reminder_sent_24h?: boolean
           status?: Database["public"]["Enums"]["task_status"]
           subject_id?: string | null
           title: string
@@ -478,6 +510,7 @@ export type Database = {
           due_time?: string | null
           id?: string
           notes?: string | null
+          reminder_sent_24h?: boolean
           status?: Database["public"]["Enums"]["task_status"]
           subject_id?: string | null
           title?: string
