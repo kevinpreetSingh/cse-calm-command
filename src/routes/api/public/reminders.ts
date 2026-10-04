@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { classDueForReminder, istDate, taskDueForReminder } from "@/lib/reminder-windows";
-import { VAPID_PUBLIC_KEY } from "@/lib/push";
+const VAPID_PUBLIC_KEY = "BHA3Vre-YffqPF5331PRrDyCJFhNSaQdeVGfjoXcCKYibY9aqzJD9nmHhcrGe0jeJKtpkLFKO1jPF8TwnwnNJBw";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
