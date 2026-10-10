@@ -13,6 +13,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedAcademicsRouteImport } from './routes/_authenticated/academics'
+import { Route as AuthenticatedExamsRouteImport } from './routes/_authenticated/exams'
 import { Route as AuthenticatedLabsRouteImport } from './routes/_authenticated/labs'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/notes'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
@@ -42,6 +43,11 @@ const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
 const AuthenticatedAcademicsRoute = AuthenticatedAcademicsRouteImport.update({
   id: '/academics',
   path: '/academics',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedExamsRoute = AuthenticatedExamsRouteImport.update({
+  id: '/exams',
+  path: '/exams',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedLabsRoute = AuthenticatedLabsRouteImport.update({
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/auth': typeof AuthRoute
   '/academics': typeof AuthenticatedAcademicsRoute
+  '/exams': typeof AuthenticatedExamsRoute
   '/labs': typeof AuthenticatedLabsRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/search': typeof AuthenticatedSearchRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/academics': typeof AuthenticatedAcademicsRoute
+  '/exams': typeof AuthenticatedExamsRoute
   '/labs': typeof AuthenticatedLabsRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/search': typeof AuthenticatedSearchRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/academics': typeof AuthenticatedAcademicsRoute
+  '/_authenticated/exams': typeof AuthenticatedExamsRoute
   '/_authenticated/labs': typeof AuthenticatedLabsRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
   '/_authenticated/search': typeof AuthenticatedSearchRoute
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/academics'
+    | '/exams'
     | '/labs'
     | '/notes'
     | '/search'
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
   to:
     | '/auth'
     | '/academics'
+    | '/exams'
     | '/labs'
     | '/notes'
     | '/search'
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/academics'
+    | '/_authenticated/exams'
     | '/_authenticated/labs'
     | '/_authenticated/notes'
     | '/_authenticated/search'
@@ -239,6 +251,13 @@ declare module '@tanstack/react-router' {
       path: '/academics'
       fullPath: '/academics'
       preLoaderRoute: typeof AuthenticatedAcademicsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/exams': {
+      id: '/_authenticated/exams'
+      path: '/exams'
+      fullPath: '/exams'
+      preLoaderRoute: typeof AuthenticatedExamsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/labs': {
@@ -323,6 +342,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAcademicsRoute: typeof AuthenticatedAcademicsRoute
+  AuthenticatedExamsRoute: typeof AuthenticatedExamsRoute
   AuthenticatedLabsRoute: typeof AuthenticatedLabsRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
   AuthenticatedSearchRoute: typeof AuthenticatedSearchRoute
@@ -338,6 +358,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAcademicsRoute: AuthenticatedAcademicsRoute,
+  AuthenticatedExamsRoute: AuthenticatedExamsRoute,
   AuthenticatedLabsRoute: AuthenticatedLabsRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
   AuthenticatedSearchRoute: AuthenticatedSearchRoute,

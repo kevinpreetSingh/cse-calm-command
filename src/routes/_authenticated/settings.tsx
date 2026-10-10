@@ -4,7 +4,11 @@ import { LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
+import { Switch } from "@/components/ui/switch";
 import { fetchSubjects, setSubjectTarget } from "@/lib/academics";
+import { currentSubscription, disableReminders, enableReminders, pushSupported } from "@/lib/push";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
@@ -32,6 +36,7 @@ function SettingsPage() {
     <>
       <PageHeader title="Settings" back="/academics" />
       <PageBody>
+        <RemindersToggle />
         <h2 className="mb-3 text-sm font-semibold text-muted-foreground">Attendance targets (%)</h2>
         {subjects.isLoading ? (
           <LoadingBlock />
@@ -76,5 +81,48 @@ function SettingsPage() {
         </Button>
       </PageBody>
     </>
+  );
+}
+
+function RemindersToggle() {
+  const [on, setOn] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [supported, setSupported] = useState(true);
+  useEffect(() => {
+    setSupported(pushSupported());
+    void currentSubscription().then((s) => setOn(!!s));
+  }, []);
+
+  return (
+    <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-3.5 py-3">
+      <div className="min-w-0">
+        <label htmlFor="reminders" className="text-sm font-medium">
+          Class & deadline reminders
+        </label>
+        <p className="text-xs text-muted-foreground">
+          {supported
+            ? "1 hour before each class, 24 hours before each deadline."
+            : "Not supported here. On iPhone, add the app to your Home Screen first."}
+        </p>
+      </div>
+      <Switch
+        id="reminders"
+        checked={on}
+        disabled={busy}
+        onCheckedChange={async (next) => {
+          setBusy(true);
+          try {
+            if (next) await enableReminders();
+            else await disableReminders();
+            setOn(next);
+            toast.success(next ? "Reminders on" : "Reminders off");
+          } catch (e) {
+            toast.error(e instanceof Error ? e.message : "Could not change reminders.");
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+    </div>
   );
 }

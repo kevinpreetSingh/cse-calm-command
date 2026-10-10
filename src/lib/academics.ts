@@ -133,6 +133,18 @@ export async function setAttendanceStatus(id: string, status: AttendanceStatus) 
   if (error) throw new Error(error.message);
 }
 
+/** Sets Present only on rows for `date` that are still Unmarked. Returns updated ids. */
+export async function markAllUnmarkedPresent(date: string): Promise<string[]> {
+  const { data, error } = await supabase
+    .from("attendance")
+    .update({ status: "Present" })
+    .eq("attendance_date", date)
+    .eq("status", "Unmarked")
+    .select("id");
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((r) => r.id);
+}
+
 export async function fetchMarkedAttendance(): Promise<AttendanceRow[]> {
   return unwrap(
     await supabase
