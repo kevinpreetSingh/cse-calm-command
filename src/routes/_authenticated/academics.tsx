@@ -1,5 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, FlaskConical, Layers, Search, Settings, StickyNote } from "lucide-react";
+import {
+  BookOpen,
+  ClipboardList,
+  FlaskConical,
+  Layers,
+  Search,
+  Settings,
+  StickyNote,
+} from "lucide-react";
 import { PageBody, PageHeader } from "@/components/app/page";
 
 export const Route = createFileRoute("/_authenticated/academics")({
@@ -19,6 +27,7 @@ const links = [
   { to: "/labs", label: "Labs", hint: "Lab task progress", Icon: FlaskConical },
   { to: "/notes", label: "Notes", hint: "Resource library", Icon: StickyNote },
   { to: "/subjects", label: "Subjects", hint: "Codes, credits and attendance", Icon: Layers },
+  { to: "/exams", label: "Exams & Assignments", hint: "Deadlines & submissions", Icon: ClipboardList },
   { to: "/settings", label: "Settings", hint: "Targets and preferences", Icon: Settings },
 ] as const;
 
