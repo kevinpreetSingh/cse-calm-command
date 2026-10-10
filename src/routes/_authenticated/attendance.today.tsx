@@ -6,8 +6,10 @@ import { toast } from "sonner";
 import { ClassNoteEditor } from "@/components/app/class-note-editor";
 import { EmptyState, LoadingBlock, PageBody, PageHeader } from "@/components/app/page";
 import { SessionPill } from "@/components/app/session-pill";
+import { Button } from "@/components/ui/button";
 import {
   fetchTodayAttendance,
+  markAllUnmarkedPresent,
   setAttendanceStatus,
   type AttendanceRow,
   type AttendanceStatus,
@@ -60,6 +62,17 @@ function TodayPage() {
     },
   });
 
+  const markAll = useMutation({
+    mutationFn: () => markAllUnmarkedPresent(today),
+    onSuccess: (ids) => {
+      void queryClient.invalidateQueries({ queryKey: key });
+      void queryClient.invalidateQueries({ queryKey: ["attendance", "marked"] });
+      toast.success(`Marked ${ids.length} class${ids.length === 1 ? "" : "es"} present`);
+    },
+    onError: () => toast.error("Could not mark classes. Please try again."),
+  });
+  const unmarkedCount = query.data?.rows.filter((r) => r.status === "Unmarked").length ?? 0;
+
   return (
     <>
       <PageHeader
@@ -91,6 +104,18 @@ function TodayPage() {
         ) : null}
         {query.data && query.data.rows.length === 0 ? (
           <EmptyState>No classes scheduled today. Enjoy the break.</EmptyState>
+        ) : null}
+
+        {unmarkedCount > 0 ? (
+          <Button
+            variant="outline"
+            className="mb-3 min-h-[44px] w-full"
+            disabled={markAll.isPending}
+            onClick={() => markAll.mutate()}
+          >
+            <Check className="size-4" aria-hidden />
+            Mark remaining {unmarkedCount} as Present
+          </Button>
         ) : null}
 
         <div className="space-y-3">
