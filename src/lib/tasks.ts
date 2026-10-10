@@ -112,7 +112,7 @@ export async function saveTask(input: {
     const path = `${userId}/tasks/${taskId}/${Date.now()}-${safeName(file.name || "file")}`;
     const { error: upErr } = await supabase.storage
       .from(CLASS_NOTE_BUCKET)
-      .upload(path, file, { contentType: file.type || undefined, upsert: false });
+      .upload(path, file, { contentType: file.type || "application/octet-stream", upsert: false });
     if (upErr) throw new Error(upErr.message);
     const { error: linkErr } = await supabase.from("task_attachments").insert({
       task_id: taskId,
