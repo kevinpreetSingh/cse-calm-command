@@ -156,7 +156,7 @@ function TaskForm({ task, onDone }: { task?: Task; onDone: () => void }) {
   const save = useMutation({
     mutationFn: () =>
       saveTask({
-        id: task?.id,
+        ...(task ? { id: task.id } : {}),
         title: title.trim(),
         subject_id: subjectId || null,
         type,
@@ -202,7 +202,10 @@ function TaskForm({ task, onDone }: { task?: Task; onDone: () => void }) {
       className="mb-3 space-y-3 rounded-xl border border-border bg-card p-4"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!title.trim()) return toast.error("Add a title.");
+        if (!title.trim()) {
+          toast.error("Add a title.");
+          return;
+        }
         save.mutate();
       }}
     >
