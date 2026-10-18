@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
 import { classDueForReminder, istDate, taskDueForReminder } from "@/lib/reminder-windows";
 const VAPID_PUBLIC_KEY = "BHA3Vre-YffqPF5331PRrDyCJFhNSaQdeVGfjoXcCKYibY9aqzJD9nmHhcrGe0jeJKtpkLFKO1jPF8TwnwnNJBw";
 
@@ -8,16 +9,9 @@ export const Route = createFileRoute("/api/public/reminders")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const authFailure = await authenticateCronRequest(request);
+        if (authFailure) return authFailure;
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const token = request.headers.get("x-cron-token") ?? "";
-        const { data: tokenRow } = await supabaseAdmin
-          .from("cron_tokens")
-          .select("token")
-          .eq("name", "reminders")
-          .maybeSingle();
-        if (!token || !tokenRow || token !== tokenRow.token) {
-          return new Response("Unauthorized", { status: 401 });
-        }
 
         const privateKey = process.env["VAPID_PRIVATE_KEY"];
         if (!privateKey) return new Response("Missing VAPID key", { status: 500 });
