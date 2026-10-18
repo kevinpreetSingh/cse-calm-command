@@ -10,3 +10,5 @@
 > the editor, so keep the branch in a working state.
 
 <!-- LOVABLE:END -->
+
+- Reminder HTTP callbacks use the generated cron authentication helper and structured managed schedule tools, so credentials stay platform-managed.
