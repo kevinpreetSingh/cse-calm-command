@@ -5,7 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { Switch } from "@/components/ui/switch";
-import { fetchSubjects, setSubjectTarget } from "@/lib/academics";
+import {
+  fetchMySubgroup,
+  fetchSubjects,
+  setMySubgroup,
+  setSubjectTarget,
+  SUBGROUPS,
+} from "@/lib/academics";
 import { currentSubscription, disableReminders, enableReminders, pushSupported } from "@/lib/push";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -36,6 +42,7 @@ function SettingsPage() {
     <>
       <PageHeader title="Settings" back="/academics" />
       <PageBody>
+        <SubgroupPicker />
         <RemindersToggle />
         <h2 className="mb-3 text-sm font-semibold text-muted-foreground">Attendance targets (%)</h2>
         {subjects.isLoading ? (
@@ -74,6 +81,7 @@ function SettingsPage() {
           className="mt-8 w-full"
           onClick={async () => {
             await supabase.auth.signOut();
+            qc.clear();
             navigate({ to: "/auth" });
           }}
         >
@@ -123,6 +131,44 @@ function RemindersToggle() {
           }
         }}
       />
+    </div>
+  );
+}
+
+function SubgroupPicker() {
+  const qc = useQueryClient();
+  const sg = useQuery({ queryKey: ["my-subgroup"], queryFn: fetchMySubgroup });
+  const change = useMutation({
+    mutationFn: setMySubgroup,
+    onSuccess: async () => {
+      await qc.invalidateQueries();
+      toast.success("Subgroup updated");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Could not save."),
+  });
+  return (
+    <div className="mb-6 rounded-xl border border-border bg-card px-3.5 py-3">
+      <p className="text-sm font-medium">Subgroup</p>
+      <p className="mb-2.5 text-xs text-muted-foreground">Sets your timetable and attendance.</p>
+      <div className="flex gap-2" role="radiogroup" aria-label="Subgroup">
+        {SUBGROUPS.map((g) => (
+          <button
+            key={g}
+            type="button"
+            role="radio"
+            aria-checked={sg.data === g}
+            disabled={change.isPending}
+            onClick={() => change.mutate(g)}
+            className={`flex-1 rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
+              sg.data === g
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border text-muted-foreground hover:bg-muted"
+            }`}
+          >
+            {g}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

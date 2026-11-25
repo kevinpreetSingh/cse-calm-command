@@ -543,6 +543,102 @@ export type Database = {
           },
         ]
       }
+      user_lab_progress: {
+        Row: {
+          id: string
+          lab_task_id: string
+          status: Database["public"]["Enums"]["progress_status"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          lab_task_id: string
+          status?: Database["public"]["Enums"]["progress_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          id?: string
+          lab_task_id?: string
+          status?: Database["public"]["Enums"]["progress_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_lab_progress_lab_task_id_fkey"
+            columns: ["lab_task_id"]
+            isOneToOne: false
+            referencedRelation: "lab_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_subject_targets: {
+        Row: {
+          id: string
+          subject_id: string
+          target: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          subject_id: string
+          target?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          id?: string
+          subject_id?: string
+          target?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_subject_targets_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_syllabus_progress: {
+        Row: {
+          id: string
+          status: Database["public"]["Enums"]["progress_status"]
+          syllabus_topic_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          status?: Database["public"]["Enums"]["progress_status"]
+          syllabus_topic_id: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          id?: string
+          status?: Database["public"]["Enums"]["progress_status"]
+          syllabus_topic_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_syllabus_progress_syllabus_topic_id_fkey"
+            columns: ["syllabus_topic_id"]
+            isOneToOne: false
+            referencedRelation: "syllabus_topics"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Attendance, timetable, syllabus and lab tracking for BTech CSE Semester 3, subgroup 3C23.",
+          "Attendance, timetable, syllabus and lab tracking for BTech CSE Semester 3 subgroups 3C21, 3C22 and 3C23.",
       },
       { property: "og:title", content: "Semester 3 Academic Command Center" },
       {

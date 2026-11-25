@@ -39,13 +39,20 @@ export const Route = createFileRoute("/api/public/reminders")({
         const weekday = WEEKDAYS[new Date(`${today}T00:00:00Z`).getUTCDay()];
         const { data: slots } = await supabaseAdmin
           .from("class_schedule")
-          .select("id,subject_id,start_time,end_time")
+          .select("id,subject_id,start_time,end_time,subgroup")
           .eq("active", true)
           .eq("weekday", weekday ?? "");
         if (slots && slots.length > 0) {
+          const { data: prefs } = await supabaseAdmin
+            .from("settings")
+            .select("user_id,subgroup")
+            .in("user_id", [...byUser.keys()]);
+          const sgOf = new Map((prefs ?? []).map((p) => [p.user_id, p.subgroup]));
           for (const userId of byUser.keys()) {
+            const mine = slots.filter((s) => s.subgroup === sgOf.get(userId));
+            if (mine.length === 0) continue;
             await supabaseAdmin.from("attendance").upsert(
-              slots.map((s) => ({
+              mine.map((s) => ({
                 user_id: userId,
                 class_schedule_id: s.id,
                 subject_id: s.subject_id,
@@ -53,7 +60,7 @@ export const Route = createFileRoute("/api/public/reminders")({
                 start_time: s.start_time,
                 end_time: s.end_time,
               })),
-              { onConflict: "attendance_date,class_schedule_id", ignoreDuplicates: true },
+              { onConflict: "user_id,attendance_date,class_schedule_id", ignoreDuplicates: true },
             );
           }
         }

@@ -45,18 +45,51 @@ function unwrap<T>(res: { data: T | null; error: { message: string } | null }): 
   return res.data as T;
 }
 
+export const SUBGROUPS = ["3C21", "3C22", "3C23"] as const;
+export type Subgroup = (typeof SUBGROUPS)[number];
+
+/** The signed-in user's subgroup, or null when they have not picked one yet. */
+export async function fetchMySubgroup(): Promise<Subgroup | null> {
+  const { data, error } = await supabase.from("settings").select("subgroup").maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data?.subgroup as Subgroup | undefined) ?? null;
+}
+
+async function requireSubgroup(): Promise<Subgroup> {
+  const sg = await fetchMySubgroup();
+  if (!sg) throw new Error("Pick your subgroup in Settings first.");
+  return sg;
+}
+
+export async function setMySubgroup(subgroup: Subgroup) {
+  const { data: u } = await supabase.auth.getUser();
+  if (!u.user) throw new Error("Not signed in");
+  const { error } = await supabase
+    .from("settings")
+    .upsert({ user_id: u.user.id, subgroup }, { onConflict: "user_id" });
+  if (error) throw new Error(error.message);
+}
+
 export async function fetchSubjects(): Promise<Subject[]> {
-  return unwrap(
-    await supabase
+  const [subjects, targets] = await Promise.all([
+    supabase
       .from("subjects")
       .select("id,name,code,credits,type,target_attendance_percentage,active")
       .eq("active", true)
       .order("type", { ascending: true })
       .order("name", { ascending: true }),
-  );
+    supabase.from("user_subject_targets").select("subject_id,target"),
+  ]);
+  const list = unwrap(subjects);
+  const map = new Map(unwrap(targets).map((t) => [t.subject_id, t.target]));
+  return list.map((s) => ({
+    ...s,
+    target_attendance_percentage: map.get(s.id) ?? s.target_attendance_percentage,
+  }));
 }
 
 export async function fetchSchedule(): Promise<ScheduleRow[]> {
+  const subgroup = await requireSubgroup();
   return unwrap(
     await supabase
       .from("class_schedule")
@@ -64,6 +97,7 @@ export async function fetchSchedule(): Promise<ScheduleRow[]> {
         "id,weekday,day_order,period,start_time,end_time,subject_id,session_type,subjects(name,code)",
       )
       .eq("active", true)
+      .eq("subgroup", subgroup)
       .order("day_order", { ascending: true })
       .order("start_time", { ascending: true }),
   ) as unknown as ScheduleRow[];
@@ -90,6 +124,7 @@ export async function fetchAttendanceForDate(date: string): Promise<{
   rows: AttendanceRow[];
 }> {
   const weekday = weekdayOf(date);
+  const subgroup = await requireSubgroup();
 
   const slots = unwrap(
     await supabase
@@ -97,6 +132,7 @@ export async function fetchAttendanceForDate(date: string): Promise<{
       .select("id,subject_id,start_time,end_time")
       .eq("active", true)
       .eq("weekday", weekday)
+      .eq("subgroup", subgroup)
       .order("start_time", { ascending: true }),
   );
 
@@ -110,7 +146,7 @@ export async function fetchAttendanceForDate(date: string): Promise<{
         end_time: s.end_time,
         status: "Unmarked" as const,
       })),
-      { onConflict: "attendance_date,class_schedule_id", ignoreDuplicates: true },
+      { onConflict: "user_id,attendance_date,class_schedule_id", ignoreDuplicates: true },
     );
     if (error) throw new Error(error.message);
   }
@@ -232,16 +268,27 @@ export type SyllabusTopic = {
 };
 
 export async function fetchSyllabus(): Promise<SyllabusTopic[]> {
-  return unwrap(
-    await supabase
+  const [topics, progress] = await Promise.all([
+    supabase
       .from("syllabus_topics")
-      .select("id,subject_id,unit_module,topic,order_index,status")
+      .select("id,subject_id,unit_module,topic,order_index")
       .order("order_index", { ascending: true }),
-  );
+    supabase.from("user_syllabus_progress").select("syllabus_topic_id,status"),
+  ]);
+  const map = new Map(unwrap(progress).map((p) => [p.syllabus_topic_id, p.status]));
+  // A missing progress row means Not Started.
+  return unwrap(topics).map((t) => ({ ...t, status: map.get(t.id) ?? "Not Started" }));
 }
 
 export async function setTopicStatus(id: string, status: ProgressStatus) {
-  const { error } = await supabase.from("syllabus_topics").update({ status }).eq("id", id);
+  const { data: u } = await supabase.auth.getUser();
+  if (!u.user) throw new Error("Not signed in");
+  const { error } = await supabase
+    .from("user_syllabus_progress")
+    .upsert(
+      { user_id: u.user.id, syllabus_topic_id: id, status },
+      { onConflict: "user_id,syllabus_topic_id" },
+    );
   if (error) throw new Error(error.message);
 }
 
@@ -254,16 +301,23 @@ export type LabTask = {
 };
 
 export async function fetchLabTasks(): Promise<LabTask[]> {
-  return unwrap(
-    await supabase
+  const [tasks, progress] = await Promise.all([
+    supabase
       .from("lab_tasks")
-      .select("id,subject_id,task_number,title,status")
+      .select("id,subject_id,task_number,title")
       .order("task_number", { ascending: true }),
-  );
+    supabase.from("user_lab_progress").select("lab_task_id,status"),
+  ]);
+  const map = new Map(unwrap(progress).map((p) => [p.lab_task_id, p.status]));
+  return unwrap(tasks).map((t) => ({ ...t, status: map.get(t.id) ?? "Not Started" }));
 }
 
 export async function setLabTaskStatus(id: string, status: ProgressStatus) {
-  const { error } = await supabase.from("lab_tasks").update({ status }).eq("id", id);
+  const { data: u } = await supabase.auth.getUser();
+  if (!u.user) throw new Error("Not signed in");
+  const { error } = await supabase
+    .from("user_lab_progress")
+    .upsert({ user_id: u.user.id, lab_task_id: id, status }, { onConflict: "user_id,lab_task_id" });
   if (error) throw new Error(error.message);
 }
 
@@ -304,9 +358,10 @@ export async function deleteNote(id: string) {
 }
 
 export async function setSubjectTarget(id: string, target: number) {
+  const { data: u } = await supabase.auth.getUser();
+  if (!u.user) throw new Error("Not signed in");
   const { error } = await supabase
-    .from("subjects")
-    .update({ target_attendance_percentage: target })
-    .eq("id", id);
+    .from("user_subject_targets")
+    .upsert({ user_id: u.user.id, subject_id: id, target }, { onConflict: "user_id,subject_id" });
   if (error) throw new Error(error.message);
 }
