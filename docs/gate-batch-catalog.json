@@ -1,0 +1,199 @@
+{
+  "source": {
+    "file": "2026-12-13 17-54-35.pdf",
+    "pages": 20,
+    "batchName": "Shreshth GATE 2028 + PSUs + Placement Preparation",
+    "providerLabelSeen": "GATE Wallah",
+    "progressPolicy": "All imported learner progress starts at Not Started. The PDF's visible lecture/DPP completion numerators are not imported as current progress because the student explicitly confirmed that no GATE subject has been completed. Chapter lecture/DPP totals are retained only as source-observed content counts.",
+    "notes": [
+      "Course names visible without chapter lists are imported as Name only.",
+      "Only chapter names and total lecture/DPP counts legible in screenshots are imported.",
+      "The source is a screenshot snapshot, not a live batch API. Reconfirm course inventory in the learning platform before treating it as complete."
+    ]
+  },
+  "courses": [
+    {
+      "key": "c-programming",
+      "title": "C Programming",
+      "sourcePages": [1, 3],
+      "sourceCompleteness": "Partial",
+      "chapters": [
+        {"code":"CH-01","title":"Language Processor and Tokens","lectureTotal":1,"dppTotal":null,"sourcePage":3},
+        {"code":"CH-02","title":"Data Types and Operator","lectureTotal":5,"dppTotal":3,"sourcePage":3},
+        {"code":"CH-03","title":"Control Flow Statement","lectureTotal":5,"dppTotal":2,"sourcePage":3},
+        {"code":"CH-04","title":"Function and Storage Class","lectureTotal":4,"dppTotal":null,"sourcePage":3},
+        {"code":"CH-05","title":"Array and Pointer","lectureTotal":5,"dppTotal":3,"sourcePage":3},
+        {"code":"CH-06","title":"String","lectureTotal":2,"dppTotal":1,"sourcePage":3},
+        {"code":"CH-07","title":"Structure and Union","lectureTotal":4,"dppTotal":1,"sourcePage":3}
+      ]
+    },
+    {
+      "key": "theory-of-computation",
+      "title": "Theory of Computation",
+      "sourcePages": [1, 2],
+      "sourceCompleteness": "Partial",
+      "chapters": [
+        {"code":"CH-01","title":"DFA","lectureTotal":10,"dppTotal":1,"sourcePage":2},
+        {"code":"CH-02","title":"Regular Expression","lectureTotal":6,"dppTotal":null,"sourcePage":2},
+        {"code":"CH-03","title":"Regular Language","lectureTotal":3,"dppTotal":1,"sourcePage":2},
+        {"code":"CH-04","title":"Grammar","lectureTotal":5,"dppTotal":null,"sourcePage":2},
+        {"code":"CH-05","title":"PUSHDOWN AUTOMATA","lectureTotal":3,"dppTotal":1,"sourcePage":2},
+        {"code":"CH-06","title":"CONTEXTFREE LANGUAGE","lectureTotal":2,"dppTotal":null,"sourcePage":2},
+        {"code":"CH-07","title":"TURING MACHINE","lectureTotal":3,"dppTotal":null,"sourcePage":2}
+      ]
+    },
+    {
+      "key": "compiler-design",
+      "title": "Compiler Design",
+      "sourcePages": [1, 7],
+      "sourceCompleteness": "Complete",
+      "chapters": [
+        {"code":"CH-01","title":"Lexical Analysis","lectureTotal":1,"dppTotal":null,"sourcePage":7},
+        {"code":"CH-02","title":"Parsing","lectureTotal":10,"dppTotal":2,"sourcePage":7},
+        {"code":"CH-03","title":"Syntax Directed Translation","lectureTotal":3,"dppTotal":1,"sourcePage":7},
+        {"code":"CH-04","title":"Intermediate Code And Optimization","lectureTotal":2,"dppTotal":1,"sourcePage":7}
+      ]
+    },
+    {
+      "key": "discrete-mathematics",
+      "title": "Discrete Mathematics",
+      "sourcePages": [1, 8],
+      "sourceCompleteness": "Complete",
+      "chapters": [
+        {"code":"CH-01","title":"Graph Theory","lectureTotal":18,"dppTotal":2,"sourcePage":8},
+        {"code":"CH-02","title":"Mathematical Logic","lectureTotal":9,"dppTotal":2,"sourcePage":8},
+        {"code":"CH-03","title":"Set Theory","lectureTotal":13,"dppTotal":2,"sourcePage":8},
+        {"code":"CH-04","title":"Combinatorics","lectureTotal":9,"dppTotal":2,"sourcePage":8}
+      ]
+    },
+    {
+      "key": "data-structure-programming",
+      "title": "Data Structure & Programming",
+      "sourcePages": [1, 14],
+      "sourceCompleteness": "Complete",
+      "chapters": [
+        {"code":"CH-01","title":"Introduction & Array","lectureTotal":1,"dppTotal":null,"sourcePage":14},
+        {"code":"CH-02","title":"Array","lectureTotal":1,"dppTotal":1,"sourcePage":14},
+        {"code":"CH-03","title":"Stack","lectureTotal":3,"dppTotal":null,"sourcePage":14},
+        {"code":"CH-04","title":"Queue","lectureTotal":2,"dppTotal":1,"sourcePage":14},
+        {"code":"CH-05","title":"Trees","lectureTotal":7,"dppTotal":2,"sourcePage":14},
+        {"code":"CH-06","title":"Linked List","lectureTotal":4,"dppTotal":1,"sourcePage":14},
+        {"code":"CH-07","title":"Graph & Hashing","lectureTotal":2,"dppTotal":null,"sourcePage":14}
+      ]
+    },
+    {
+      "key": "algorithms",
+      "title": "Algorithms",
+      "sourcePages": [1, 13],
+      "sourceCompleteness": "Complete",
+      "chapters": [
+        {"code":"CH-01","title":"Algorithms","lectureTotal":24,"dppTotal":1,"sourcePage":13}
+      ]
+    },
+    {
+      "key": "database-management-system",
+      "title": "Database Management System",
+      "sourcePages": [1, 12],
+      "sourceCompleteness": "Complete",
+      "chapters": [
+        {"code":"CH-01","title":"Relational model and Normal forms","lectureTotal":9,"dppTotal":2,"sourcePage":12},
+        {"code":"CH-02","title":"Queries","lectureTotal":13,"dppTotal":2,"sourcePage":12},
+        {"code":"CH-03","title":"ER Model","lectureTotal":3,"dppTotal":null,"sourcePage":12},
+        {"code":"CH-04","title":"Indexing","lectureTotal":7,"dppTotal":1,"sourcePage":12},
+        {"code":"CH-05","title":"Transaction and Concurrency Control","lectureTotal":11,"dppTotal":1,"sourcePage":12}
+      ]
+    },
+    {"key":"operating-systems","title":"Operating Systems","sourcePages":[1,6,7],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"programming-problems-with-implementation","title":"Programming Problems with Implementation","sourcePages":[4],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"basics-of-coa-os","title":"Basics of COA & OS","sourcePages":[4],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"basics-of-dbms","title":"Basics of DBMS","sourcePages":[4],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"basics-of-computer-network","title":"Basics of Computer Network","sourcePages":[4],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"cpp-with-oops","title":"C++ With OOPS","sourcePages":[4],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"java-with-oops","title":"JAVA with OOPS","sourcePages":[4],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"soft-skills","title":"SOFT SKILLS","sourcePages":[4],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"python-for-placement","title":"Python For Placement","sourcePages":[4],"sourceCompleteness":"Name only","chapters":[]},
+    {
+      "key":"computer-networks",
+      "title":"Computer Networks",
+      "sourcePages":[5,9,19,20],
+      "sourceCompleteness":"Complete",
+      "chapters":[
+        {"code":"CH-01","title":"Introduction","lectureTotal":4,"dppTotal":1,"sourcePage":9},
+        {"code":"CH-02","title":"Network Delays","lectureTotal":4,"dppTotal":1,"sourcePage":9},
+        {"code":"CH-03","title":"Flow Control","lectureTotal":8,"dppTotal":null,"sourcePage":9},
+        {"code":"CH-04","title":"Transport Layer","lectureTotal":15,"dppTotal":2,"sourcePage":9},
+        {"code":"CH-05","title":"Application Layer","lectureTotal":6,"dppTotal":1,"sourcePage":9},
+        {"code":"CH-06","title":"IPv4 Address","lectureTotal":11,"dppTotal":1,"sourcePage":9},
+        {"code":"CH-07","title":"IPv4 Header","lectureTotal":7,"dppTotal":1,"sourcePage":9},
+        {"code":"CH-08","title":"Routing","lectureTotal":5,"dppTotal":1,"sourcePage":20},
+        {"code":"CH-09","title":"Error Control","lectureTotal":8,"dppTotal":null,"sourcePage":20},
+        {"code":"CH-10","title":"MAC Sublayer","lectureTotal":6,"dppTotal":1,"sourcePage":20},
+        {"code":"CH-11","title":"Miscellaneous Topics","lectureTotal":3,"dppTotal":null,"sourcePage":20}
+      ]
+    },
+    {"key":"calculus-and-optimization","title":"Calculus and Optimization","sourcePages":[5],"sourceCompleteness":"Name only","chapters":[]},
+    {
+      "key":"fundamental-of-c-language",
+      "title":"Fundamental of C Language",
+      "sourcePages":[5,18],
+      "sourceCompleteness":"Complete",
+      "chapters":[
+        {"code":"CH-01","title":"Introduction","lectureTotal":2,"dppTotal":null,"sourcePage":18},
+        {"code":"CH-02","title":"Data Types & Operators","lectureTotal":5,"dppTotal":null,"sourcePage":18},
+        {"code":"CH-03","title":"Control Flow Statement","lectureTotal":3,"dppTotal":null,"sourcePage":18},
+        {"code":"CH-04","title":"Function & Storage Class","lectureTotal":4,"dppTotal":null,"sourcePage":18},
+        {"code":"CH-05","title":"Array & Pointer","lectureTotal":4,"dppTotal":null,"sourcePage":18},
+        {"code":"CH-06","title":"String & Structure","lectureTotal":2,"dppTotal":null,"sourcePage":18}
+      ]
+    },
+    {
+      "key":"basics-of-computer-system",
+      "title":"Basics of Computer System",
+      "sourcePages":[5,17],
+      "sourceCompleteness":"Complete",
+      "chapters":[{"code":"CH-01","title":"Basics Of Computer System","lectureTotal":10,"dppTotal":null,"sourcePage":17}]
+    },
+    {
+      "key":"foundation-of-engineering-math",
+      "title":"Foundation of Engineering Math",
+      "sourcePages":[5,16],
+      "sourceCompleteness":"Complete",
+      "chapters":[{"code":"CH-01","title":"Prerequisites of Engineering Mathematics","lectureTotal":25,"dppTotal":null,"sourcePage":16}]
+    },
+    {
+      "key":"digital-logic",
+      "title":"Digital Logic",
+      "sourcePages":[6,11],
+      "sourceCompleteness":"Complete",
+      "chapters":[
+        {"code":"CH-01","title":"Boolean Theorems and Gates","lectureTotal":15,"dppTotal":1,"sourcePage":11},
+        {"code":"CH-02","title":"COMBINATIONAL CIRCUIT","lectureTotal":14,"dppTotal":1,"sourcePage":11},
+        {"code":"CH-03","title":"SEQUENTIAL CIRCUIT","lectureTotal":12,"dppTotal":1,"sourcePage":11},
+        {"code":"CH-04","title":"MISCELLANEOUS TOPICS","lectureTotal":10,"dppTotal":null,"sourcePage":11},
+        {"code":"CH-05","title":"Tabular Method – Quine McCluskey Method","lectureTotal":1,"dppTotal":null,"sourcePage":11}
+      ]
+    },
+    {"key":"computer-organization-and-architecture","title":"Computer Organization and Architecture","sourcePages":[6],"sourceCompleteness":"Name only","chapters":[]},
+    {
+      "key":"general-aptitude",
+      "title":"General Aptitude",
+      "sourcePages":[6,10],
+      "sourceCompleteness":"Complete",
+      "chapters":[
+        {"code":"CH-01","title":"QUANTITATIVE APTITUDE","lectureTotal":10,"dppTotal":11,"sourcePage":10},
+        {"code":"CH-02","title":"ANALYTICAL APTITUDE","lectureTotal":6,"dppTotal":6,"sourcePage":10},
+        {"code":"CH-03","title":"SPATIAL APTITUDE","lectureTotal":2,"dppTotal":2,"sourcePage":10}
+      ]
+    },
+    {"key":"verbal-aptitude","title":"Verbal Aptitude","sourcePages":[6],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"linear-algebra","title":"Linear Algebra","sourcePages":[6],"sourceCompleteness":"Name only","chapters":[]},
+    {"key":"probability-and-statistics","title":"Probability and Statistics","sourcePages":[6],"sourceCompleteness":"Name only","chapters":[]}
+  ],
+  "plannedSemester4Mappings": [
+    {"gateCourseKey":"discrete-mathematics","collegeSubject":"Discrete Mathematics","mappingStatus":"Suggested; confirm against the final IKGPTU Semester 4 syllabus"},
+    {"gateCourseKey":"operating-systems","collegeSubject":"Operating Systems","mappingStatus":"Suggested; chapter inventory not visible in supplied batch PDF"},
+    {"gateCourseKey":"basics-of-coa-os","collegeSubject":"Computer Organization and Architecture / Operating Systems","mappingStatus":"Suggested; course name only in supplied batch PDF"},
+    {"gateCourseKey":"algorithms","collegeSubject":"Design and Analysis of Algorithms","mappingStatus":"Suggested; confirm chapter-level overlap against the college syllabus"},
+    {"gateCourseKey":"data-structure-programming","collegeSubject":"Design and Analysis of Algorithms","mappingStatus":"Supporting prerequisite; DSA was studied in Semester 3"}
+  ]
+}
