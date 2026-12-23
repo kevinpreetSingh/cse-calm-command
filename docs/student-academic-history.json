@@ -1,0 +1,154 @@
+{
+  "student": {
+    "college": "BBSBEC, Fatehgarh Sahib",
+    "university": "I.K. Gujral Punjab Technical University, Kapurthala",
+    "degree": "BTech CSE",
+    "programmeLengthSemesters": 8,
+    "timezone": "Asia/Kolkata",
+    "currentCgpa": null,
+    "currentCgpaNote": "No confirmed CGPA has been provided; results are pending."
+  },
+  "workspacePolicy": {
+    "firstOperationalSemester": 4,
+    "historicalSemesters": [
+      1,
+      2,
+      3
+    ],
+    "importLegacyAttendance": false,
+    "importLegacyClassNotes": false,
+    "importLegacyPhotosAndAttachments": false,
+    "importLegacyNotesLibrary": false,
+    "importLegacyAssignmentsAndExams": false,
+    "importLegacyTimetable": false,
+    "legacyDataHandling": "Leave legacy rows untouched in the old database as an archive. Do not expose them as current Student OS data.",
+    "semester4Timetable": "No timetable exists yet. Do not create scheduled sessions or attendance rows until the student enters the official timetable."
+  },
+  "semesters": [
+    {
+      "semesterNumber": 1,
+      "displayName": "Semester 1",
+      "recordKind": "historical_summary",
+      "state": "Completed",
+      "subjects": [
+        "Mathematics-I",
+        "Basic Electrical Engineering (BEE)",
+        "Engineering Physics",
+        "Engineering Graphics and Design (EGD)"
+      ],
+      "reportedReappears": 3,
+      "reappearStatus": "Attempted; results pending",
+      "reappearPaperNames": null,
+      "semesterResultStatus": "Not supplied"
+    },
+    {
+      "semesterNumber": 2,
+      "displayName": "Semester 2",
+      "recordKind": "historical_summary",
+      "state": "Completed",
+      "subjects": [
+        "Chemistry",
+        "Programming for Problem Solving (PPS)",
+        "English",
+        "Mathematics-II"
+      ],
+      "reportedReappears": 3,
+      "reappearStatus": "Attempted; results pending",
+      "reappearPaperNames": null,
+      "semesterResultStatus": "Not supplied"
+    },
+    {
+      "semesterNumber": 3,
+      "displayName": "Semester 3",
+      "recordKind": "historical_summary",
+      "state": "Completed",
+      "subjects": [
+        "Data Structures and Algorithms (DSA)",
+        "Object-Oriented Programming (OOP)",
+        "Mathematics-III (Probability and Statistics)",
+        "Digital Electronics"
+      ],
+      "finalExamDate": "2026-12-23",
+      "semesterResultStatus": "Pending",
+      "reportedReappears": 0
+    },
+    {
+      "semesterNumber": 4,
+      "displayName": "Semester 4",
+      "recordKind": "workspace",
+      "state": "Planned",
+      "subjects": [],
+      "subjectListStatus": "Awaiting the current official BBSBEC/IKGPTU Semester 4 scheme",
+      "timetableStatus": "Not released; no timetable version or attendance sessions yet"
+    },
+    {
+      "semesterNumber": 5,
+      "displayName": "Semester 5",
+      "recordKind": "workspace",
+      "state": "Planned",
+      "subjects": []
+    },
+    {
+      "semesterNumber": 6,
+      "displayName": "Semester 6",
+      "recordKind": "workspace",
+      "state": "Planned",
+      "subjects": []
+    },
+    {
+      "semesterNumber": 7,
+      "displayName": "Semester 7",
+      "recordKind": "workspace",
+      "state": "Planned",
+      "subjects": []
+    },
+    {
+      "semesterNumber": 8,
+      "displayName": "Semester 8",
+      "recordKind": "workspace",
+      "state": "Planned",
+      "subjects": []
+    }
+  ],
+  "reappearPlaceholders": [
+    {
+      "semesterNumber": 1,
+      "count": 3,
+      "paperName": null,
+      "attemptStatus": "Attempted",
+      "resultStatus": "Pending"
+    },
+    {
+      "semesterNumber": 2,
+      "count": 3,
+      "paperName": null,
+      "attemptStatus": "Attempted",
+      "resultStatus": "Pending"
+    }
+  ],
+  "gateBatch": {
+    "name": "Shreshth GATE 2028 + PSUs + Placement Preparation",
+    "providerLabelSeen": "GATE Wallah",
+    "purchasedAround": "September or October 2025",
+    "weeklyTargetMinutes": 210,
+    "initialProgress": "Not Started for every course, chapter, lecture and DPP",
+    "firstFocus": [
+      "Discrete Mathematics",
+      "Operating Systems",
+      "Computer Organization and Architecture / Basics of COA & OS",
+      "Algorithms"
+    ],
+    "note": "Only course/chapter labels and lecture/DPP totals visible in the uploaded PDF are imported as catalogue metadata. The student explicitly confirmed that no subject in this batch has been completed."
+  },
+  "dataIntegrityRules": [
+    "Semesters 1-3 are compact academic-history summaries only; they are not operational workspaces.",
+    "Do not import or display old Semester 3 attendance, timetable, class notes, photo attachments, general notes, assignments or exams in the new Student OS workspace.",
+    "Do not delete legacy records during the fresh start; leave them untouched as an archive.",
+    "Do not invent Semester 4 subjects, course codes, credits, syllabus topics, timetable slots or attendance records.",
+    "Do not invent CGPA, marks, reappear paper names or declared results.",
+    "Six reappear papers were reported across Semesters 1 and 2; all six have been attempted and their results are pending.",
+    "Semester 3 final exam date was 2026-12-23 and the result is pending.",
+    "GATE learner progress starts at Not Started regardless of the progress numerators visible in screenshots.",
+    "GATE chapter/item completion and university syllabus completion must remain independent."
+  ]
+}
