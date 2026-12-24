@@ -1,0 +1,92 @@
+name: Apply Student OS complete release
+
+on:
+  push:
+    branches:
+      - student-os/dev-foundation
+    paths:
+      - .github/workflows/Student_OS_Full_Release_v2.0.zip
+
+permissions:
+  contents: write
+
+concurrency:
+  group: student-os-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apply-and-verify:
+    name: Apply source overlay and verify
+    # The bot's verified commit deletes the uploaded ZIP, which also matches
+    # the path filter. Skip that follow-up event to avoid a failing second run.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out the development branch
+        uses: actions/checkout@v4
+        with:
+          ref: student-os/dev-foundation
+          fetch-depth: 0
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Extract the complete Student OS release
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE=".github/workflows/Student_OS_Full_Release_v2.0.zip"
+          test -f "$ARCHIVE"
+          mkdir -p /tmp/student-os-release
+          unzip -q "$ARCHIVE" -d /tmp/student-os-release
+          test -f /tmp/student-os-release/student-os-release-v2/README.md
+          cp -a /tmp/student-os-release/student-os-release-v2/. "$GITHUB_WORKSPACE/"
+          # Preserve the existing Semester 3 build spec at the repository root.
+          # Store the new release README under docs/ instead of replacing it.
+          mkdir -p "$GITHUB_WORKSPACE/docs"
+          mv "$GITHUB_WORKSPACE/README.md" "$GITHUB_WORKSPACE/docs/STUDENT_OS_RELEASE_v2.0.md"
+          git checkout HEAD -- README.md
+          rm -f "$ARCHIVE"
+          echo "Release files overlaid. Existing root README preserved; temporary ZIP removed."
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Format the changed release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t changed_files < <(git status --porcelain | awk '{print $2}' | grep -E '\.(ts|tsx|json|md|yml)$' || true)
+          if ((${#changed_files[@]})); then
+            bun x prettier --write "${changed_files[@]}"
+          fi
+
+      - name: Check patch whitespace
+        run: git diff --check
+
+      - name: Run all unit and migration contract tests
+        run: bun x vitest run
+
+      - name: Run repository lint
+        run: bun run lint
+
+      - name: Build the application and regenerate TanStack routes
+        run: bun run build
+
+      - name: Run strict TypeScript check
+        run: bun x tsc --noEmit
+
+      - name: Commit the verified release to the development branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git commit -m "feat: apply complete Student OS Semester 4 release v2.0"
+          git push origin HEAD:student-os/dev-foundation
