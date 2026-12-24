@@ -1,5 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { istToday, weekdayOf } from "@/lib/ist";
+import { queueIfOffline } from "@/lib/offline-queue";
+import { scopedScheduleIds, type AttendanceScope } from "@/lib/student-os";
 
 export type SubjectType = "Theory" | "Lab" | "Humanities";
 export type AttendanceStatus = "Unmarked" | "Present" | "Absent" | "No Class";
@@ -117,24 +119,26 @@ export async function fetchTodayAttendance(): Promise<{
 /**
  * Idempotent for ANY date (today or past): ensures one attendance row per
  * (date, class_schedule_id), then returns that date's rows joined with
- * subject names. Relies on UNIQUE(attendance_date, class_schedule_id).
+ * subject names. Relies on UNIQUE(user_id, attendance_date, class_schedule_id).
  */
-export async function fetchAttendanceForDate(date: string): Promise<{
+export async function fetchAttendanceForDate(date: string, scope?: AttendanceScope): Promise<{
   date: string;
   rows: AttendanceRow[];
 }> {
   const weekday = weekdayOf(date);
   const subgroup = await requireSubgroup();
+  const allowedIds = scope ? scopedScheduleIds(scope, date) : undefined;
+  if (allowedIds && allowedIds.length === 0) return { date, rows: [] };
 
-  const slots = unwrap(
-    await supabase
+  let slotsQuery = supabase
       .from("class_schedule")
       .select("id,subject_id,start_time,end_time")
       .eq("active", true)
       .eq("weekday", weekday)
       .eq("subgroup", subgroup)
-      .order("start_time", { ascending: true }),
-  );
+      .order("start_time", { ascending: true });
+  if (allowedIds) slotsQuery = slotsQuery.in("id", allowedIds);
+  const slots = unwrap(await slotsQuery);
 
   if (slots.length > 0) {
     const { error } = await supabase.from("attendance").upsert(
@@ -151,47 +155,71 @@ export async function fetchAttendanceForDate(date: string): Promise<{
     if (error) throw new Error(error.message);
   }
 
-  const rows = unwrap(
-    await supabase
+  let rowsQuery = supabase
       .from("attendance")
       .select(
         "id,class_schedule_id,subject_id,attendance_date,start_time,end_time,status,subjects(name,code),class_schedule(session_type)",
       )
       .eq("attendance_date", date)
-      .order("start_time", { ascending: true }),
-  ) as unknown as AttendanceRow[];
+      .order("start_time", { ascending: true });
+  if (allowedIds) rowsQuery = rowsQuery.in("class_schedule_id", allowedIds);
+  const rows = unwrap(await rowsQuery) as unknown as AttendanceRow[];
 
   return { date, rows };
 }
 
 export async function setAttendanceStatus(id: string, status: AttendanceStatus) {
+  if (await queueIfOffline({ kind: "attendance", id, status })) return;
   const { error } = await supabase.from("attendance").update({ status }).eq("id", id);
   if (error) throw new Error(error.message);
 }
 
 /** Sets Present only on rows for `date` that are still Unmarked. Returns updated ids. */
-export async function markAllUnmarkedPresent(date: string): Promise<string[]> {
-  const { data, error } = await supabase
+export async function markAllUnmarkedPresent(date: string, scope?: AttendanceScope): Promise<string[]> {
+  const allowedIds = scope ? scopedScheduleIds(scope, date) : undefined;
+  if (allowedIds && allowedIds.length === 0) return [];
+  let query = supabase
     .from("attendance")
     .update({ status: "Present" })
     .eq("attendance_date", date)
     .eq("status", "Unmarked")
     .select("id");
+  if (allowedIds) query = query.in("class_schedule_id", allowedIds);
+  const { data, error } = await query;
   if (error) throw new Error(error.message);
   return (data ?? []).map((r) => r.id);
 }
 
 export async function fetchMarkedAttendance(): Promise<AttendanceRow[]> {
-  return unwrap(
-    await supabase
+  return fetchAttendanceHistory();
+}
+
+/** Student OS callers must pass their approved version; existing Semester 3 calls stay unchanged. */
+export async function fetchScopedMarkedAttendance(scope: AttendanceScope): Promise<AttendanceRow[]> {
+  return fetchAttendanceHistory(scope);
+}
+
+async function fetchAttendanceHistory(scope?: AttendanceScope): Promise<AttendanceRow[]> {
+  const ids = scope ? scopedScheduleIds(scope) : undefined;
+  if (ids && ids.length === 0) return [];
+  let query = supabase
       .from("attendance")
       .select(
         "id,class_schedule_id,subject_id,attendance_date,start_time,end_time,status,subjects(name,code),class_schedule(session_type)",
       )
       .neq("status", "Unmarked")
       .order("attendance_date", { ascending: false })
-      .order("start_time", { ascending: true }),
-  ) as unknown as AttendanceRow[];
+      .order("start_time", { ascending: true })
+      .order("id", { ascending: true });
+  if (scope && ids) query = query.in("class_schedule_id", ids).gte("attendance_date", scope.startsOn).lte("attendance_date", scope.endsOn);
+  const rows: AttendanceRow[] = [];
+  for (let offset = 0; ; ) {
+    const page = unwrap(await query.range(offset, offset + 499)) as unknown as AttendanceRow[];
+    rows.push(...page);
+    if (page.length === 0) break;
+    offset += page.length;
+  }
+  return rows;
 }
 
 export type SubjectStats = {
@@ -281,6 +309,7 @@ export async function fetchSyllabus(): Promise<SyllabusTopic[]> {
 }
 
 export async function setTopicStatus(id: string, status: ProgressStatus) {
+  if (await queueIfOffline({ kind: "syllabus", id, status })) return;
   const { data: u } = await supabase.auth.getUser();
   if (!u.user) throw new Error("Not signed in");
   const { error } = await supabase
@@ -313,6 +342,7 @@ export async function fetchLabTasks(): Promise<LabTask[]> {
 }
 
 export async function setLabTaskStatus(id: string, status: ProgressStatus) {
+  if (await queueIfOffline({ kind: "lab", id, status })) return;
   const { data: u } = await supabase.auth.getUser();
   if (!u.user) throw new Error("Not signed in");
   const { error } = await supabase
@@ -358,6 +388,8 @@ export async function deleteNote(id: string) {
 }
 
 export async function setSubjectTarget(id: string, target: number) {
+  if (!Number.isInteger(target) || target < 0 || target > 100) throw new Error("Target must be a whole number from 0 to 100.");
+  if (await queueIfOffline({ kind: "target", id, target })) return;
   const { data: u } = await supabase.auth.getUser();
   if (!u.user) throw new Error("Not signed in");
   const { error } = await supabase

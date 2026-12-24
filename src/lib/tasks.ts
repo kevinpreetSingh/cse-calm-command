@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { CLASS_NOTE_BUCKET } from "@/lib/class-notes";
 import { istToday } from "@/lib/ist";
+import { queueIfOffline } from "@/lib/offline-queue";
 
 export type TaskType = "Assignment" | "Exam";
 export type TaskStatus = "Pending" | "Done";
@@ -127,6 +128,7 @@ export async function saveTask(input: {
 }
 
 export async function setTaskStatus(id: string, status: TaskStatus) {
+  if (await queueIfOffline({ kind: "task", id, status })) return;
   const { error } = await supabase.from("tasks").update({ status }).eq("id", id);
   if (error) throw new Error(error.message);
 }
